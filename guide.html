@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راهنمای آفلاین — Vectorin</title>
+  <style>
+    :root {
+      --navy: #004C34;
+      --navy-dark: #002E1D;
+      --cream: #ABBDB4;
+      --cream-dim: #63A58E;
+      --coral: #e86f51;
+      --ink: #002E1D;
+      --muted: #4b5a6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+      background: var(--navy-dark);
+      color: var(--cream);
+      line-height: 1.75;
+    }
+    header {
+      background: var(--navy);
+      border-bottom: 2px solid var(--coral);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid rgba(244, 236, 216, 0.25);
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .btn-coral {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      gap: 18px;
+    }
+    section {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 20px 22px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--coral);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h2 span {
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      color: var(--coral);
+      direction: ltr;
+    }
+    ul { margin: 8px 0 0; padding-right: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      direction: ltr;
+      display: inline-block;
+      background: rgba(20, 37, 56, 0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid rgba(20, 37, 56, 0.18);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: var(--cream-dim); color: var(--navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>راهنمای آفلاین Vectorin</h1>
+    <div class="nav-links">
+      <a class="btn btn-coral" href="./index.html">بازگشت به ساز Vectorin</a>
+      <a class="btn" href="https://thechurchofzacidriver.github.io/synths/">مجموعه سینت‌ها (/synths/)</a>
+    </div>
+  </header>
+
+  <main><section><h2>رصدخانه</h2><p>هر سیاره یک استم است: هرچه به هسته نزدیک‌تر، بلندتر. یک ضربه آن را بی‌صدا می‌کند؛ با صفحه‌کلید، جهت‌نما صدا را تغییر می‌دهد و S تک می‌کند. کشیدن هسته فیلتر (افقی) و فضا (عمودی) را تغییر می‌دهد. مدار بیرونی مسیر قطعه است. «کنسول دقیق» میکسر و همه‌ی تنظیمات را می‌آورد.</p></section>
+    <section>
+      <h2>۱. Vectorin چیست؟ <span>WHAT IT IS</span></h2>
+      <p><strong>Vectorin</strong> یک ساز تولید موسیقی سینمایی بی‌کلام و ارکستر هیبریدی با پردازش زنده داخل <code>AudioWorklet</code> است. تمام ۲۴ پری‌ست آن در فضای مینیمال، عاطفی و کیهانی طراحی شده‌اند و بدون وکال، بدون دراپ و بدون کپی از ملودی‌های موجود، بر پایهٔ زنجیرهٔ مستر استاندارد Khalturia (<code>DC Blocker → Trim → Master → 4x Lookahead Limiter -1 dBTP</code>) اجرا می‌شوند.</p>
+    </section>
+
+    <section>
+      <h2>۲. اولین صدا در ۱۰ ثانیه <span>FIRST SOUND IN 10S</span></h2>
+      <ul>
+        <li>از نوار بالایی، منوی آبشاری <strong>Presets</strong> را باز کنید و یک پری‌ست (مثلاً <em>افق بی‌نهایت</em>) را برگزینید.</li>
+        <li>دکمهٔ <strong>PLAY</strong> (یا کلید <code>Space</code>) را فشار دهید تا <code>AudioContext</code> فعال شده و قطعه با ساختار پنج‌بخشی شروع شود.</li>
+        <li>ناب‌های نقره‌فام <strong>CUTOFF</strong>، <strong>SPACE</strong>، <strong>DRIVE</strong> یا فیدرهای استم را تکان دهید تا رنگ و چگالی ارکستر را زنده تغییر دهید.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>۳. کنترل‌ها و ضبط ۲۴ بیتی <span>CONTROLS &amp; RECORDING</span></h2>
+      <ul>
+        <li><strong>ناب‌های مدرج مرجانی (Rotary Knobs):</strong> با کشیدن عمودی ماوس یا لمس (Multi-touch Pointer Events) تنظیم می‌شوند و تمام پارامترها با <code>12 ms</code> smoothing نرم می‌شوند.</li>
+        <li><strong>فیدرهای استم (Trinity-style Faders):</strong> ۶ کانال مستقل (<code>PIANO</code>, <code>STRINGS</code>, <code>BRASS</code>, <code>SYNTH</code>, <code>PERC</code>, <code>BASS</code>) با کلیدهای <code>M</code> و <code>S</code>.</li>
+        <li><strong>وارییشن‌ها (V1 / V2 / V3):</strong> تغییر فوری شدت و ارکستراسیون از مینیمال صمیمی تا حماسی کامل.</li>
+        <li><strong>ضبط ۲۴ بیتی (WAV PCM):</strong> مستقیم از خروجی <code>AudioWorklet</code> پس از لیمیتر ضبط می‌شود (نه <code>MediaRecorder</code>)، در دو حالت آزاد (<code>FREE</code>) و هماهنگ با میزان (<code>BAR</code>)، با سقف ۱۰ دقیقه.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>۴. میانبرها، کلاک و MIDI <span>SHORTCUTS &amp; CLOCK</span></h2>
+      <table>
+        <tr><th>کلید / حالت</th><th>عملکرد</th></tr>
+        <tr><td><code>Space</code></td><td>پخش یا توقف (Play / Pause)</td></tr>
+        <tr><td><code>Escape</code></td><td>قطع اضطراری <strong>PANIC</strong> (رمپ مستر به صفر و پاک‌سازی کامل بافرها و ریورب) حتی وقتی دیالوگ باز است</td></tr>
+        <tr><td><code>INTERNAL</code></td><td>زمان‌بندی داخلی توسط <code>Web Worker</code> با lookahead حدود <code>100 ms</code></td></tr>
+        <tr><td><code>TAB SYNC</code></td><td>همگام‌سازی بین تب‌ها روی <code>BroadcastChannel('acidriver-clock')</code> بدون ارسال تیک</td></tr>
+        <tr><td><code>MIDI IN / OUT</code></td><td>۲۴ PPQN (<code>F8/FA/FB/FC</code>) و ارسال <code>CC120/CC123</code> هنگام Panic (فقط در مرورگرهای دارای Web MIDI)</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>۵. پری‌ست‌های آغازین <span>STARTING PRESETS</span></h2>
+      <table>
+        <tr><th>پری‌ست</th><th>حس</th><th>گام / تمپو</th><th>کاربرد</th></tr>
+        <tr><td>افق بی‌نهایت</td><td>کیهانی</td><td><code>D minor / 72</code></td><td>شروع متعادل با اوج حماسی در میانه</td></tr>
+        <tr><td>تنهایی در مدار زحل</td><td>تنهایی</td><td><code>C minor / 64</code></td><td>مینیمال، معلق و فضایی</td></tr>
+        <tr><td>ساعت بدون عقربه</td><td>مرموز</td><td><code>A minor / 68</code></td><td>تیک‌تاک ملایم و تعلیق پیوسته</td></tr>
+        <tr><td>شتاب فرار</td><td>حماسی</td><td><code>F# minor / 96</code></td><td>بیشترین انرژی و پرکاشن کوبنده در اوج</td></tr>
+        <tr><td>آخرین پیام به زمین</td><td>احساسی</td><td><code>F minor / 62</code></td><td>پیانوی felt صمیمی و گرم</td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
