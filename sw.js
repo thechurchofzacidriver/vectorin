@@ -1,12 +1,13 @@
 /* Vectorin Service Worker — deletes ONLY caches prefixed with "vectorin-" */
-const CACHE_NAME = 'vectorin-v1.3.0';
+const CACHE_NAME = 'vectorin-v1.4.0';
 const ASSETS = [
   './',
   './index.html',
   './guide.html',
   './manifest.json',
   './vectorin-dsp.js',
-  './observatory.js'
+  './observatory.js',
+  './vectorin.css'
 ];
 
 self.addEventListener('install', (event) => {

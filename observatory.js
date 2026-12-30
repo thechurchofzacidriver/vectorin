@@ -64,12 +64,12 @@
   function setVol(i, v) {
     const id = STEMS[i].id; v = Math.round(clamp(v, 0, 100));
     state.stems[id].vol = v;
-    $(`cap-${id}`).style.bottom = v + '%'; $(`sval-${id}`).textContent = v + '%';
+    syncKnobsAndXY();
     pushAllParamsToWorklet();
   }
   function toggle(i, what) {
     const id = STEMS[i].id; state.stems[id][what] = !state.stems[id][what];
-    document.querySelector(`.ms-btn[data-s="${id}"][data-a="${what}"]`).classList.toggle(what === 'mute' ? 'mute-on' : 'solo-on', state.stems[id][what]);
+    syncKnobsAndXY();
     pushAllParamsToWorklet();
   }
 

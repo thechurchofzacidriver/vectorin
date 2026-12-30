@@ -3,929 +3,519 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#142538" />
-  <title>VECTORIN — ساز موسیقی سینمایی</title>
+  <meta name="theme-color" content="#07130f" />
+  <title>VECTORIN — موتور هیبرید سینمایی</title>
+  <meta name="description" content="VECTORIN؛ ساز موسیقی زاینده و سینمایی با موتور هیبرید، میکسر شش استم و پد وکتور فضا و فیلتر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
   <link rel="manifest" href="./manifest.json" />
-  <style>
-    :root {
-      --color-1: #ABBDB4;
-      --color-2: #63A58E;
-      --color-3: #1F9475;
-      --color-4: #006B4F;
-      --color-5: #004C34;
-      --color-6: #002E1D;
-      --navy-deep: #002E1D;
-      --navy: #004C34;
-      --navy-mid: #006B4F;
-      --navy-line: #1F9475;
-      --cream: #ABBDB4;
-      --cream-shade: #95aba0;
-      --cream-edge: #63A58E;
-      --coral: #e86f51;
-      --coral-bright: #f48466;
-      --coral-dark: #9e321a;
-      --silver-hi: #f2f5f7;
-      --silver-mid: #c5cdd4;
-      --silver-lo: #7b8794;
-      --ink-dark: #002E1D;
-      --ink-muted: #1b4234;
-      --text-light: #eef5f1;
-      --text-dim: #ABBDB4;
-      --ok: #1F9475;
-      --warn: #e9a23b;
-      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --sans: Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-      background: var(--navy-deep);
-      color: var(--text-light);
-      font-family: var(--sans);
-      overflow: hidden;
-    }
-
-    /* Full viewport horizontal rack */
-    .rack {
-      display: grid;
-      grid-template-rows: 52px minmax(0, 1fr) 68px;
-      height: 100dvh;
-      width: 100vw;
-      padding: 8px;
-      gap: 8px;
-      background:
-        radial-gradient(ellipse at 50% 0%, #006B4F 0%, #004C34 45%, #002E1D 100%);
-    }
-
-    /* Focus visibility */
-    :focus-visible {
-      outline: 2px solid var(--coral-bright);
-      outline-offset: 2px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      background: var(--navy);
-      border: 1px solid var(--navy-line);
-      border-radius: 10px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-family: var(--mono);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--cream);
-      white-space: nowrap;
-    }
-    .brand-sub {
-      font-size: 10px;
-      color: var(--text-dim);
-      font-family: var(--mono);
-      white-space: nowrap;
-      border-right: 1px solid var(--navy-line);
-      padding-right: 8px;
-    }
-
-    .topbar-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    /* Preset Dropdown (hidden presets inside dropdown!) */
-    .preset-select-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--navy-deep);
-      border: 1px solid var(--navy-line);
-      border-radius: 8px;
-      padding: 2px 6px;
-      min-height: 38px;
-    }
-    .preset-select-wrap select {
-      background: transparent;
-      color: var(--cream);
-      border: none;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 700;
-      min-width: 148px;
-      max-width: 210px;
-      min-height: 32px;
-      cursor: pointer;
-    }
-    .preset-select-wrap select option {
-      background: var(--navy-deep);
-      color: var(--cream);
-    }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 38px;
-      padding: 0 10px;
-      border-radius: 7px;
-      border: 1px solid var(--navy-line);
-      background: var(--navy-mid);
-      color: var(--cream);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-      transition: background 0.12s, border-color 0.12s;
-    }
-    .pill-btn:hover { background: #233d59; border-color: #466586; }
-    .pill-btn.active {
-      background: var(--coral);
-      border-color: var(--coral-bright);
-      color: #fff;
-    }
-    .pill-btn.panic {
-      background: #7c231c;
-      border-color: #e86f51;
-      color: #fff;
-      font-weight: 800;
-    }
-    .pill-btn.panic:hover { background: #a82e24; }
-    .status-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #5c7085;
-      flex-shrink: 0;
-    }
-    .status-dot.on { background: var(--coral-bright); box-shadow: 0 0 8px var(--coral); }
-    .status-dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-
-    /* Center Workspace — 3-column horizontal chassis (Cream / Navy / Cream) */
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(270px, 1.08fr) minmax(380px, 1.45fr) minmax(280px, 1.05fr);
-      gap: 8px;
-      min-height: 0;
-      min-width: 0;
-    }
-
-    .panel-cream {
-      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-shade) 100%);
-      color: var(--ink-dark);
-      border: 1px solid var(--cream-edge);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 0;
-      min-width: 0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 8px 24px rgba(0,0,0,0.35);
-    }
-
-    .panel-navy {
-      background: linear-gradient(180deg, #004C34 0%, #002E1D 100%);
-      border: 1px solid var(--navy-line);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 0;
-      min-width: 0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.4);
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(20, 37, 56, 0.16);
-      padding-bottom: 5px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-    .panel-navy .panel-head {
-      border-bottom-color: rgba(157, 176, 196, 0.18);
-      color: var(--cream);
-    }
-    .panel-head .en {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--coral);
-      direction: ltr;
-    }
-
-    /* Dark OLED screen inside cream panel */
-    .oled {
-      background: #001f13;
-      border: 2px solid #26384a;
-      border-radius: 8px;
-      padding: 6px;
-      position: relative;
-      height: 88px;
-      flex-shrink: 0;
-    }
-    .oled canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .oled-meta {
-      position: absolute;
-      bottom: 5px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--coral-bright);
-      pointer-events: none;
-      direction: ltr;
-    }
-
-    /* Large Silver Rotary Knobs with Coral Graduations */
-    .knob-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 6px;
-      align-items: center;
-      justify-items: center;
-      flex: 1;
-      min-height: 0;
-    }
-    .knob-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      user-select: none;
-      touch-action: none;
-      cursor: ns-resize;
-    }
-    .knob-label {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--ink-dark);
-      line-height: 1.1;
-      text-align: center;
-    }
-    .knob-en {
-      font-family: var(--mono);
-      font-size: 9px;
-      color: var(--ink-muted);
-      direction: ltr;
-    }
-    .knob-val {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--coral-dark);
-      font-variant-numeric: tabular-nums;
-      min-width: 58px;
-      text-align: center;
-      direction: ltr;
-    }
-    .knob-svg {
-      width: clamp(108px, 10.5vw, 132px);
-      height: clamp(108px, 10.5vw, 132px);
-      display: block;
-      filter: drop-shadow(0 6px 10px rgba(0, 28, 17, 0.42));
-    }
-
-    /* Cream mini action row (Variations & Motif) */
-    .seg-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-    .cream-btn {
-      min-height: 36px;
-      border-radius: 7px;
-      border: 1px solid var(--cream-edge);
-      background: #d2dfd8;
-      color: var(--ink-dark);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.12s, color 0.12s;
-    }
-    .cream-btn.active {
-      background: var(--coral);
-      border-color: var(--coral-dark);
-      color: #fff;
-    }
-
-    /* Center Mixer: 6 Tall Trinity-style Channel Faders */
-    .mixer-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      flex: 1;
-      min-height: 0;
-    }
-    .strip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      background: rgba(8, 17, 27, 0.45);
-      border: 1px solid rgba(157, 176, 196, 0.14);
-      border-radius: 10px;
-      padding: 8px 4px;
-      min-height: 0;
-    }
-    .strip-head {
-      text-align: center;
-      line-height: 1.15;
-    }
-    .strip-ch {
-      font-family: var(--mono);
-      font-size: 9px;
-      color: var(--text-dim);
-      direction: ltr;
-    }
-    .strip-name {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--cream);
-    }
-    .ms-row {
-      display: flex;
-      gap: 4px;
-      width: 100%;
-      justify-content: center;
-    }
-    .ms-btn {
-      flex: 1;
-      min-height: 28px;
-      border-radius: 5px;
-      border: 1px solid var(--navy-line);
-      background: var(--navy);
-      color: var(--text-dim);
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ms-btn.mute-on { background: #a82e24; border-color: #f48466; color: #fff; }
-    .ms-btn.solo-on { background: var(--coral); border-color: var(--cream); color: #fff; }
-
-    /* Fader track + LED meter */
-    .fader-stage {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      gap: 6px;
-      min-height: 120px;
-      padding: 6px 2px;
-      touch-action: none;
-    }
-    .meter-rail {
-      width: 6px;
-      background: #060d14;
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .meter-fill {
-      width: 100%;
-      height: 0%;
-      background: linear-gradient(180deg, #e86f51 0%, #f4c563 32%, #1F9475 70%, #63A58E 100%);
-      transition: height 0.06s linear;
-    }
-    .fader-track {
-      position: relative;
-      width: 34px;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 11%,
-          rgba(244, 235, 212, 0.28) 11%,
-          rgba(244, 235, 212, 0.28) 12%
-        );
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-    }
-    .fader-slot {
-      position: absolute;
-      top: 8px;
-      bottom: 8px;
-      width: 4px;
-      border-radius: 99px;
-      background: #050b12;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
-    }
-    .fader-cap {
-      position: absolute;
-      left: 50%;
-      transform: translate(-50%, 50%);
-      width: 36px;
-      height: 20px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #f3f6f8 0%, #cfd6dc 46%, #7d8996 50%, #dce2e7 54%, #9aa6b2 100%);
-      border: 1px solid #0b1623;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.65);
-      pointer-events: none;
-    }
-    .fader-cap::after {
-      content: "";
-      position: absolute;
-      left: 3px;
-      right: 3px;
-      top: 50%;
-      height: 2px;
-      margin-top: -1px;
-      background: var(--coral);
-    }
-    .strip-val {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cream);
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-    }
-
-    /* Motif Strip inside center panel */
-    .motif-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: rgba(8, 17, 27, 0.55);
-      border: 1px solid rgba(157, 176, 196, 0.16);
-      border-radius: 9px;
-      padding: 6px 8px;
-      flex-shrink: 0;
-    }
-    .motif-notes {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
-    .motif-pad {
-      min-width: 44px;
-      min-height: 34px;
-      border-radius: 6px;
-      border: 1px solid rgba(244, 235, 212, 0.25);
-      background: var(--cream);
-      color: var(--ink-dark);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      direction: ltr;
-    }
-    .motif-pad.active {
-      background: var(--coral);
-      color: #fff;
-      border-color: #fff;
-    }
-
-    /* Right Panel: XY Vector Pad + FX / Parameters */
-    .xy-pad {
-      position: relative;
-      height: 185px;
-      background:
-        linear-gradient(rgba(232,111,81,0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232,111,81,0.12) 1px, transparent 1px),
-        radial-gradient(circle at 50% 50%, #004C34 0%, #001f13 100%);
-      background-size: 25% 25%, 25% 25%, 100% 100%;
-      border: 2px solid #26384a;
-      border-radius: 10px;
-      touch-action: none;
-      cursor: crosshair;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-    .xy-dot {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, #fff 0%, var(--coral-bright) 48%, rgba(232,111,81,0.2) 100%);
-      border: 2px solid #fff;
-      box-shadow: 0 0 18px var(--coral);
-      pointer-events: none;
-    }
-    .xy-lbl {
-      position: absolute;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--coral-bright);
-      pointer-events: none;
-      direction: ltr;
-    }
-
-    .param-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .mini-field {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .mini-field label {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-    }
-    .mini-field select, .mini-field input[type="range"] {
-      width: 100%;
-      min-height: 32px;
-      border-radius: 6px;
-      border: 1px solid var(--cream-edge);
-      background: #d2dfd8;
-      color: var(--ink-dark);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 0 6px;
-    }
-
-    .fx-toggle-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-top: auto;
-    }
-
-    /* Bottom Transport Bar */
-    .transport {
-      background: var(--navy);
-      border: 1px solid var(--navy-line);
-      border-radius: 10px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-width: 0;
-    }
-    .trans-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .t-btn {
-      min-width: 58px;
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1px solid var(--navy-line);
-      background: var(--navy-mid);
-      color: var(--cream);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .t-btn.play-on {
-      background: var(--ok);
-      border-color: #6ee7b7;
-      color: #062115;
-    }
-    .t-btn.rec-on {
-      background: #c8322b;
-      border-color: var(--coral-bright);
-      color: #fff;
-    }
-
-    .readout-box {
-      background: #001d12;
-      border: 1px solid var(--navy-line);
-      border-radius: 7px;
-      padding: 4px 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      line-height: 1.2;
-      min-width: 82px;
-    }
-    .readout-box small {
-      font-size: 9px;
-      color: var(--text-dim);
-    }
-    .readout-box strong {
-      color: var(--coral-bright);
-    }
-
-    /* Dialogs */
-    .modal-back {
-      position: fixed;
-      inset: 0;
-      z-index: 99;
-      background: rgba(5, 11, 18, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-back.open { display: flex; }
-    .modal-card {
-      background: var(--navy);
-      border: 1px solid var(--coral);
-      border-radius: 12px;
-      max-width: 560px;
-      width: 100%;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .modal-card textarea {
-      width: 100%;
-      height: 220px;
-      background: #001d12;
-      color: var(--cream);
-      border: 1px solid var(--navy-line);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      direction: ltr;
-    }
-
-    /* Responsive fallback for 390px phone (scroll allowed ONLY on narrow phone) */
-    @media (max-width: 960px) {
-      html, body { overflow: auto; }
-      .rack {
-        height: auto;
-        min-height: 100dvh;
-        grid-template-rows: auto auto auto;
-      }
-      .topbar, .transport {
-        flex-wrap: wrap;
-        padding: 8px;
-      }
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .mixer-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .fader-stage {
-        min-height: 140px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./vectorin.css" />
 </head>
 <body>
-  <div class="rack">
-    <!-- TOP HEADER -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-title">VECTORIN</span>
-        <span class="brand-sub">CINEMATIC HYBRID ENGINE</span>
-      </div>
+  <!-- Shared SVG defs: brushed metal knob base, gradients -->
+  <svg class="absolute h-0 w-0 overflow-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="knobMetal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fbfcf8" />
+        <stop offset=".28" stop-color="#dfe4dd" />
+        <stop offset=".52" stop-color="#a8b2aa" />
+        <stop offset=".72" stop-color="#e3e7e0" />
+        <stop offset="1" stop-color="#7f8c84" />
+      </linearGradient>
+      <radialGradient id="knobSheen" cx="35%" cy="26%" r="80%">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".75" />
+        <stop offset=".42" stop-color="#ffffff" stop-opacity=".08" />
+        <stop offset="1" stop-color="#00140e" stop-opacity=".25" />
+      </radialGradient>
+      <linearGradient id="knobCap" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c9d1ca" />
+        <stop offset=".5" stop-color="#eef1ec" />
+        <stop offset="1" stop-color="#8f9b93" />
+      </linearGradient>
+      <radialGradient id="knobCenter" cx="40%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#3a4a42" />
+        <stop offset=".55" stop-color="#15231d" />
+        <stop offset="1" stop-color="#07110d" />
+      </radialGradient>
+      <g id="knobTicks"></g>
+      <symbol id="knob-base" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="46" fill="url(#knobMetal)" stroke="#12251e" stroke-width="1.4" />
+        <circle cx="60" cy="60" r="46" fill="url(#knobSheen)" />
+        <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(10,25,20,.28)" stroke-width="4" stroke-dasharray="1.4 3.2" />
+        <circle cx="60" cy="60" r="36.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1" />
+        <circle cx="60" cy="60" r="33" fill="url(#knobCap)" stroke="rgba(8,22,17,.35)" stroke-width="1" />
+        <circle cx="60" cy="60" r="10" fill="url(#knobCenter)" stroke="rgba(255,255,255,.35)" stroke-width=".8" />
+      </symbol>
+    </defs>
+  </svg>
 
-      <div class="topbar-group">
-        <div class="preset-select-wrap" title="انتخاب پری‌ست (۲۴ پری‌ست کارخانه، فقط خواندنی)">
-          <span style="font-size:10px;color:var(--coral-bright);font-family:var(--mono);font-weight:700;">PRESET</span>
-          <select id="presetSelect" aria-label="پری‌ست‌ها"></select>
-        </div>
-        <button id="btnPresetIO" class="pill-btn" title="وارد/خارج کردن JSON">JSON</button>
-      </div>
+  <div class="stage">
+    <div class="rack" id="rack">
 
-      <div class="topbar-group">
-        <select id="clockMode" class="pill-btn" aria-label="حالت کلاک" style="padding:0 8px;">
-          <option value="INTERNAL">CLK: INTERNAL</option>
-          <option value="TAB SYNC">CLK: TAB SYNC</option>
-        </select>
-        <button id="btnMidiClkOut" class="pill-btn" hidden>MIDI OUT</button>
-        <a href="./guide.html" class="pill-btn">? راهنما</a>
-        <a href="https://thechurchofzacidriver.github.io/synths/" class="pill-btn">خالتوریا</a>
-        <span class="pill-btn" style="cursor:default;"><span id="audioDot" class="status-dot"></span><span id="audioStatus">OFF</span></span>
-        <button id="btnPanic" class="pill-btn panic" title="قطع اضطراری (Escape)">PANIC</button>
-      </div>
-    </header>
-
-    <!-- MAIN HORIZONTAL WORKSPACE (Zero scroll on tablet/desktop) -->
-    <main class="workspace">
-      <!-- LEFT CREAM PANEL: OLED + LARGE SILVER KNOBS WITH CORAL GRADUATIONS -->
-      <section class="panel-cream">
-        <div class="panel-head">
-          <span>تنظیم صدا و رنگ ارکستر</span>
-          <span class="en">TONE / VECTOR</span>
-        </div>
-
-        <div class="oled">
-          <canvas id="oledCanvas"></canvas>
-          <div class="oled-meta">
-            <span id="oledSection">INTRO</span>
-            <span id="oledTime">00:00 / 03:00</span>
+      <!-- ══ COMMAND RAIL ══ -->
+      <header class="command-rail" aria-label="نوار فرمان VECTORIN">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.2" fill="#0b1f19" stroke="rgba(214,230,220,.24)" stroke-width="1" />
+            <circle cx="20" cy="20" r="14.5" fill="none" stroke="rgba(158,214,191,.14)" stroke-width=".8" stroke-dasharray="1.5 3" />
+            <ellipse cx="20" cy="20" rx="15.5" ry="6.2" transform="rotate(-32 20 20)" fill="none" stroke="#e86f51" stroke-width="1.1" opacity=".92" />
+            <path d="M13.4 12.6 L20 27.2 L26.6 12.6" fill="none" stroke="#eef1e4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="32.3" cy="12.1" r="2" fill="#ff8767" />
+          </svg>
+          <div class="brand-copy">
+            <h1 class="brand-name">VECTORIN</h1>
+            <span class="brand-sub">CINEMATIC HYBRID ENGINE</span>
           </div>
         </div>
 
-        <div class="knob-grid" id="knobGrid"></div>
-
-        <div class="seg-row" id="varRow">
-          <button class="cream-btn" data-var="1">V1 مینیمال</button>
-          <button class="cream-btn active" data-var="2">V2 متعادل</button>
-          <button class="cream-btn" data-var="3">V3 حماسی</button>
-        </div>
-      </section>
-
-      <!-- CENTER NAVY PANEL: 6 TRINITY-STYLE STEM FADERS + MOTIF STRIP -->
-      <section class="panel-navy">
-        <div class="panel-head">
-          <span>میکسر ۶ استم مستقل</span>
-          <span class="en">STEMS MIXER (DC → TRIM → 4x LIMITER)</span>
+        <div class="tb-preset-group">
+          <div class="preset-wrap" title="انتخاب پری‌ست (۲۴ پری‌ست کارخانه، فقط خواندنی)">
+            <div class="preset-meta"><span>PRESET · FACTORY</span><span class="idx" id="presetIndex">01 / 24</span></div>
+            <select id="presetSelect" aria-label="پری‌ست‌ها"></select>
+            <svg class="preset-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 4.4 6 8.2l3.8-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <button class="rail-btn" id="btnPresetIO" type="button" title="ورود / خروج JSON" aria-label="ورود و خروج JSON پری‌ست">
+            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2.2c-1.5 0-1.6.8-1.6 1.7 0 1-.3 1.7-1.2 2.1.9.4 1.2 1.1 1.2 2.1 0 .9.1 1.7 1.6 1.7M9 2.2c1.5 0 1.6.8 1.6 1.7 0 1 .3 1.7 1.2 2.1-.9.4-1.2 1.1-1.2 2.1 0 .9-.1 1.7-1.6 1.7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" /></svg>
+            <span>JSON</span>
+          </button>
         </div>
 
-        <div class="mixer-grid" id="mixerGrid"></div>
+        <div class="tb-spacer"></div>
 
-        <div class="motif-bar">
-          <span style="font-size:10px;font-weight:800;color:var(--coral-bright);white-space:nowrap;">موتیف اصلی</span>
-          <div class="motif-notes" id="motifNotes"></div>
-          <button id="btnRegenMotif" class="pill-btn" style="min-height:34px;font-size:10px;">↻ جدید</button>
-        </div>
-      </section>
-
-      <!-- RIGHT CREAM PANEL: XY VECTOR PAD + GLOBAL PARAMS -->
-      <section class="panel-cream">
-        <div class="panel-head">
-          <span>پد وکتور فضا و فیلتر</span>
-          <span class="en">XY VECTOR / FX</span>
-        </div>
-
-        <div class="xy-pad" id="xyPad" aria-label="پد دو بعدی فیلتر و فضا">
-          <div class="xy-dot" id="xyDot" style="left:58%;top:28%;"></div>
-          <span class="xy-lbl" style="top:6px;left:8px;" id="xyCutLbl">CUT 58%</span>
-          <span class="xy-lbl" style="top:6px;right:8px;" id="xySpcLbl">SPACE 72%</span>
-          <span class="xy-lbl" style="bottom:6px;right:8px;">SPACE / CUTOFF</span>
-        </div>
-
-        <div class="param-mini-grid">
-          <div class="mini-field">
-            <label><span>حس</span><span style="font-family:var(--mono);">mood</span></label>
-            <select id="paramMood">
-              <option value="کیهانی">کیهانی</option>
-              <option value="تنهایی">تنهایی</option>
-              <option value="حماسی">حماسی</option>
-              <option value="امیدوار">امیدوار</option>
-              <option value="مرموز">مرموز</option>
-              <option value="احساسی">احساسی</option>
+        <div class="tb-utils">
+          <div class="rail-select-wrap">
+            <select id="clockMode" class="rail-select" aria-label="حالت کلاک" title="حالت کلاک">
+              <option value="INTERNAL">CLK: INTERNAL</option>
+              <option value="TAB SYNC">CLK: TAB SYNC</option>
+              <option value="MIDI IN">CLK: MIDI IN</option>
             </select>
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 4.4 6 8.2l3.8-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </div>
-          <div class="mini-field">
-            <label><span>گام</span><span style="font-family:var(--mono);">key</span></label>
-            <select id="paramKey" style="font-family:var(--mono);direction:ltr;">
-              <option>D minor</option><option>C minor</option><option>A minor</option>
-              <option>E minor</option><option>F minor</option><option>G minor</option>
-              <option>F# minor</option><option>C# minor</option><option>Bb minor</option><option>B minor</option>
-            </select>
+          <button class="rail-btn" id="btnMidiClkOut" type="button" aria-pressed="false" title="ارسال کلاک MIDI">MIDI OUT</button>
+          <a class="rail-btn guide" id="guideLink" href="guide.html" title="راهنمای VECTORIN">
+            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.6" stroke="currentColor" stroke-width="1.2" /><path d="M5.4 5.5c.1-.9.8-1.5 1.7-1.5 1 0 1.7.6 1.7 1.5 0 .8-.5 1.1-1.1 1.5-.5.3-.7.6-.7 1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /><circle cx="7" cy="10.2" r=".7" fill="currentColor" /></svg>
+            <span>راهنما</span>
+          </a>
+          <a class="rail-btn synths-link" href="https://thechurchofzacidriver.github.io/synths/" target="_blank" rel="noopener noreferrer" title="مجموعهٔ سازهای /synths/">/synths/</a>
+          <div class="engine-pill" id="enginePill" role="status" aria-live="polite" title="وضعیت موتور صوتی">
+            <span class="engine-dot" id="audioDot" aria-hidden="true"></span>
+            <span class="engine-label">ENGINE</span>
+            <span class="engine-val" id="audioStatus">OFF</span>
           </div>
-          <div class="mini-field">
-            <label><span>تمپو</span><span id="lblTempo" style="font-family:var(--mono);">72 BPM</span></label>
-            <input id="paramTempo" type="range" min="60" max="100" value="72" />
+          <button class="rail-btn panic" id="btnPanic" type="button" title="قطع اضطراری (Escape)" aria-keyshortcuts="Escape">
+            <span>PANIC</span><span class="key">ESC</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ══ DECKS ══ -->
+      <main class="decks">
+
+        <!-- ▸ A · TONE / VECTOR -->
+        <section class="panel panel-enamel panel-a" aria-labelledby="titleTone">
+          <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+          <div class="panel-head">
+            <div class="ph-title">
+              <span class="ph-idx" aria-hidden="true">A</span>
+              <h2 class="panel-title" id="titleTone">تنظیم صدا و رنگ ارکستر</h2>
+            </div>
+            <div class="ph-meta"><span>TONE / VECTOR</span></div>
           </div>
-          <div class="mini-field">
-            <label><span>منحنی</span><span style="font-family:var(--mono);">curve</span></label>
-            <select id="paramCurve">
-              <option value="build">آرام تا اوج</option>
-              <option value="wave">موجی</option>
-              <option value="steady">یکنواخت</option>
-            </select>
+
+          <div class="oled" id="oled" role="img" aria-label="نمایشگر OLED: بخش INTRO، زمان 00:00 از 03:00">
+            <div class="oled-screen" id="oledScreen">
+              <canvas id="oledCanvas" aria-hidden="true"></canvas>
+              <div class="oled-hud" aria-hidden="true">
+                <div class="oled-top">
+                  <span class="oled-sec" id="oledSecWrap"><i></i><span id="oledSection">INTRO</span></span>
+                  <span class="oled-id">VECTOR TRACE <b>01</b></span>
+                </div>
+                <div class="oled-bottom">
+                  <span class="oled-time" id="oledTime">00:00 / 03:00</span>
+                  <span class="oled-curve" id="oledCurveLbl">BUILD CURVE</span>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <div class="knob-grid" id="knobGrid">
+            <div class="knob-unit" data-knob="cutoff" tabindex="0" role="slider" aria-label="فیلتر (CUTOFF)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="فیلتر: 1.7kHz">
+              <div class="knob-top"><span class="knob-fa">فیلتر</span><span class="knob-idx">01</span></div>
+              <svg class="knob-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#knob-base" />
+                <use href="#knobTicks" />
+                <circle class="knob-arc" data-arc="cutoff" cx="60" cy="60" r="50.5" pathLength="100" transform="rotate(135 60 60)" stroke-dasharray="43.5 100" />
+                <g class="knob-needle" data-needle="cutoff" transform="rotate(21.6 60 60)">
+                  <line x1="60" y1="25" x2="60" y2="42" stroke="#ff8a6a" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="60" cy="27.5" r="2.1" fill="#ffd0c2" />
+                </g>
+              </svg>
+              <div class="knob-bottom"><span class="knob-en">CUTOFF</span><span class="knob-val" data-val="cutoff">1.7kHz</span></div>
+            </div>
+
+            <div class="knob-unit" data-knob="space" tabindex="0" role="slider" aria-label="فضا / ریورب (SPACE)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-valuetext="فضا / ریورب: 72%">
+              <div class="knob-top"><span class="knob-fa">فضا / ریورب</span><span class="knob-idx">02</span></div>
+              <svg class="knob-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#knob-base" />
+                <use href="#knobTicks" />
+                <circle class="knob-arc" data-arc="space" cx="60" cy="60" r="50.5" pathLength="100" transform="rotate(135 60 60)" stroke-dasharray="54 100" />
+                <g class="knob-needle" data-needle="space" transform="rotate(59.4 60 60)">
+                  <line x1="60" y1="25" x2="60" y2="42" stroke="#ff8a6a" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="60" cy="27.5" r="2.1" fill="#ffd0c2" />
+                </g>
+              </svg>
+              <div class="knob-bottom"><span class="knob-en">SPACE</span><span class="knob-val" data-val="space">72%</span></div>
+            </div>
+
+            <div class="knob-unit" data-knob="drive" tabindex="0" role="slider" aria-label="سچوریشن (DRIVE)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" aria-valuetext="سچوریشن: 22%">
+              <div class="knob-top"><span class="knob-fa">سچوریشن</span><span class="knob-idx">03</span></div>
+              <svg class="knob-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#knob-base" />
+                <use href="#knobTicks" />
+                <circle class="knob-arc" data-arc="drive" cx="60" cy="60" r="50.5" pathLength="100" transform="rotate(135 60 60)" stroke-dasharray="16.5 100" />
+                <g class="knob-needle" data-needle="drive" transform="rotate(-75.6 60 60)">
+                  <line x1="60" y1="25" x2="60" y2="42" stroke="#ff8a6a" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="60" cy="27.5" r="2.1" fill="#ffd0c2" />
+                </g>
+              </svg>
+              <div class="knob-bottom"><span class="knob-en">DRIVE</span><span class="knob-val" data-val="drive">22%</span></div>
+            </div>
+
+            <div class="knob-unit" data-knob="density" tabindex="0" role="slider" aria-label="چگالی ارکستر (DENSITY)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-valuetext="چگالی ارکستر: 68%">
+              <div class="knob-top"><span class="knob-fa">چگالی ارکستر</span><span class="knob-idx">04</span></div>
+              <svg class="knob-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#knob-base" />
+                <use href="#knobTicks" />
+                <circle class="knob-arc" data-arc="density" cx="60" cy="60" r="50.5" pathLength="100" transform="rotate(135 60 60)" stroke-dasharray="51 100" />
+                <g class="knob-needle" data-needle="density" transform="rotate(48.6 60 60)">
+                  <line x1="60" y1="25" x2="60" y2="42" stroke="#ff8a6a" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="60" cy="27.5" r="2.1" fill="#ffd0c2" />
+                </g>
+              </svg>
+              <div class="knob-bottom"><span class="knob-en">DENSITY</span><span class="knob-val" data-val="density">68%</span></div>
+            </div>
+          </div>
+
+          <div class="variation-block">
+            <div class="variation-label"><span>واریاسیون ارکستر</span><span class="en">VARIATION</span></div>
+            <div class="seg-control" id="varRow" role="radiogroup" aria-label="واریاسیون ارکستر">
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-var="1"><span class="v">V1</span><span>مینیمال</span></button>
+              <button class="seg-btn is-active" type="button" role="radio" aria-checked="true" data-var="2"><span class="v">V2</span><span>متعادل</span></button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-var="3"><span class="v">V3</span><span>حماسی</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ▸ B · STEMS MIXER -->
+        <section class="panel panel-dark panel-b" aria-labelledby="titleMixer">
+          <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+          <div class="panel-head">
+            <div class="ph-title">
+              <span class="ph-idx" aria-hidden="true">B</span>
+              <h2 class="panel-title" id="titleMixer">میکسر ۶ استم مستقل</h2>
+            </div>
+            <div class="ph-meta"><span>STEMS MIXER</span><span class="accent">DC → TRIM → 4× LIMITER</span></div>
+          </div>
+
+          <div class="mixer-grid" id="mixerGrid" aria-label="میکسر استم‌ها">
+            <div class="strip" data-stem="piano">
+              <div class="strip-top"><span class="strip-ch">CH 01</span><span class="strip-led" aria-hidden="true"></span></div>
+              <div class="strip-name">پیانو</div>
+              <div class="strip-en">PIANO</div>
+              <div class="ms-row">
+                <button class="ms-btn" type="button" data-stem="piano" data-act="mute" aria-pressed="false" aria-label="قطع پیانو" title="MUTE">M</button>
+                <button class="ms-btn" type="button" data-stem="piano" data-act="solo" aria-pressed="false" aria-label="سولوی پیانو" title="SOLO">S</button>
+              </div>
+              <div class="fader-stage">
+                <div class="meter-rail" aria-hidden="true"><div class="meter-fill" data-meter="piano"></div></div>
+                <div class="fader-track" data-fader="piano" role="slider" tabindex="0" aria-label="فیدر پیانو" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-valuetext="85 درصد">
+                  <div class="fader-slot"></div><div class="fader-cap" data-cap="piano" style="bottom:85%"></div>
+                </div>
+              </div>
+              <div class="strip-val"><span data-sval="piano">85</span><span>%</span></div>
+            </div>
+
+            <div class="strip" data-stem="strings">
+              <div class="strip-top"><span class="strip-ch">CH 02</span><span class="strip-led" aria-hidden="true"></span></div>
+              <div class="strip-name">زهی</div>
+              <div class="strip-en">STR</div>
+              <div class="ms-row">
+                <button class="ms-btn" type="button" data-stem="strings" data-act="mute" aria-pressed="false" aria-label="قطع زهی" title="MUTE">M</button>
+                <button class="ms-btn" type="button" data-stem="strings" data-act="solo" aria-pressed="false" aria-label="سولوی زهی" title="SOLO">S</button>
+              </div>
+              <div class="fader-stage">
+                <div class="meter-rail" aria-hidden="true"><div class="meter-fill" data-meter="strings"></div></div>
+                <div class="fader-track" data-fader="strings" role="slider" tabindex="0" aria-label="فیدر زهی" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" aria-valuetext="78 درصد">
+                  <div class="fader-slot"></div><div class="fader-cap" data-cap="strings" style="bottom:78%"></div>
+                </div>
+              </div>
+              <div class="strip-val"><span data-sval="strings">78</span><span>%</span></div>
+            </div>
+
+            <div class="strip" data-stem="brass">
+              <div class="strip-top"><span class="strip-ch">CH 03</span><span class="strip-led" aria-hidden="true"></span></div>
+              <div class="strip-name">براس</div>
+              <div class="strip-en">BRASS</div>
+              <div class="ms-row">
+                <button class="ms-btn" type="button" data-stem="brass" data-act="mute" aria-pressed="false" aria-label="قطع براس" title="MUTE">M</button>
+                <button class="ms-btn" type="button" data-stem="brass" data-act="solo" aria-pressed="false" aria-label="سولوی براس" title="SOLO">S</button>
+              </div>
+              <div class="fader-stage">
+                <div class="meter-rail" aria-hidden="true"><div class="meter-fill" data-meter="brass"></div></div>
+                <div class="fader-track" data-fader="brass" role="slider" tabindex="0" aria-label="فیدر براس" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-valuetext="68 درصد">
+                  <div class="fader-slot"></div><div class="fader-cap" data-cap="brass" style="bottom:68%"></div>
+                </div>
+              </div>
+              <div class="strip-val"><span data-sval="brass">68</span><span>%</span></div>
+            </div>
+
+            <div class="strip" data-stem="synth">
+              <div class="strip-top"><span class="strip-ch">CH 04</span><span class="strip-led" aria-hidden="true"></span></div>
+              <div class="strip-name">سینت</div>
+              <div class="strip-en">SYNTH</div>
+              <div class="ms-row">
+                <button class="ms-btn" type="button" data-stem="synth" data-act="mute" aria-pressed="false" aria-label="قطع سینت" title="MUTE">M</button>
+                <button class="ms-btn" type="button" data-stem="synth" data-act="solo" aria-pressed="false" aria-label="سولوی سینت" title="SOLO">S</button>
+              </div>
+              <div class="fader-stage">
+                <div class="meter-rail" aria-hidden="true"><div class="meter-fill" data-meter="synth"></div></div>
+                <div class="fader-track" data-fader="synth" role="slider" tabindex="0" aria-label="فیدر سینت" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76" aria-valuetext="76 درصد">
+                  <div class="fader-slot"></div><div class="fader-cap" data-cap="synth" style="bottom:76%"></div>
+                </div>
+              </div>
+              <div class="strip-val"><span data-sval="synth">76</span><span>%</span></div>
+            </div>
+
+            <div class="strip" data-stem="perc">
+              <div class="strip-top"><span class="strip-ch">CH 05</span><span class="strip-led" aria-hidden="true"></span></div>
+              <div class="strip-name">پرکاشن</div>
+              <div class="strip-en">PERC</div>
+              <div class="ms-row">
+                <button class="ms-btn" type="button" data-stem="perc" data-act="mute" aria-pressed="false" aria-label="قطع پرکاشن" title="MUTE">M</button>
+                <button class="ms-btn" type="button" data-stem="perc" data-act="solo" aria-pressed="false" aria-label="سولوی پرکاشن" title="SOLO">S</button>
+              </div>
+              <div class="fader-stage">
+                <div class="meter-rail" aria-hidden="true"><div class="meter-fill" data-meter="perc"></div></div>
+                <div class="fader-track" data-fader="perc" role="slider" tabindex="0" aria-label="فیدر پرکاشن" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-valuetext="65 درصد">
+                  <div class="fader-slot"></div><div class="fader-cap" data-cap="perc" style="bottom:65%"></div>
+                </div>
+              </div>
+              <div class="strip-val"><span data-sval="perc">65</span><span>%</span></div>
+            </div>
+
+            <div class="strip" data-stem="bass">
+              <div class="strip-top"><span class="strip-ch">CH 06</span><span class="strip-led" aria-hidden="true"></span></div>
+              <div class="strip-name">بیس</div>
+              <div class="strip-en">BASS</div>
+              <div class="ms-row">
+                <button class="ms-btn" type="button" data-stem="bass" data-act="mute" aria-pressed="false" aria-label="قطع بیس" title="MUTE">M</button>
+                <button class="ms-btn" type="button" data-stem="bass" data-act="solo" aria-pressed="false" aria-label="سولوی بیس" title="SOLO">S</button>
+              </div>
+              <div class="fader-stage">
+                <div class="meter-rail" aria-hidden="true"><div class="meter-fill" data-meter="bass"></div></div>
+                <div class="fader-track" data-fader="bass" role="slider" tabindex="0" aria-label="فیدر بیس" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" aria-valuetext="82 درصد">
+                  <div class="fader-slot"></div><div class="fader-cap" data-cap="bass" style="bottom:82%"></div>
+                </div>
+              </div>
+              <div class="strip-val"><span data-sval="bass">82</span><span>%</span></div>
+            </div>
+          </div>
+
+          <div class="motif-bar">
+            <div class="motif-label">
+              <strong>موتیف اصلی</strong>
+              <span>MOTIF / STEP SEQ</span>
+            </div>
+            <div class="motif-notes" id="motifNotes" aria-label="پدهای نت موتیف">
+              <button class="motif-pad" type="button" data-step="0" aria-label="نت D3">D3</button>
+              <button class="motif-pad" type="button" data-step="1" aria-label="نت A3">A3</button>
+              <button class="motif-pad" type="button" data-step="2" aria-label="نت F3">F3</button>
+              <button class="motif-pad" type="button" data-step="3" aria-label="نت A3">A3</button>
+              <button class="motif-pad" type="button" data-step="4" aria-label="نت Bb3">Bb3</button>
+              <button class="motif-pad" type="button" data-step="5" aria-label="نت A3">A3</button>
+            </div>
+            <button class="regen-btn" id="btnRegenMotif" type="button" title="ساخت موتیف تازه">↻ جدید</button>
+          </div>
+        </section>
+
+        <!-- ▸ C · XY VECTOR / FX -->
+        <section class="panel panel-enamel panel-c" aria-labelledby="titleVector">
+          <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+          <div class="panel-head">
+            <div class="ph-title">
+              <span class="ph-idx" aria-hidden="true">C</span>
+              <h2 class="panel-title" id="titleVector">پد وکتور فضا و فیلتر</h2>
+            </div>
+            <div class="ph-meta"><span>XY VECTOR / FX</span></div>
+          </div>
+
+          <div class="xy-bezel">
+            <div class="xy-pad" id="xyPad" tabindex="0" role="slider" aria-label="پد وکتور: فیلتر و فضا" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="فیلتر 58 درصد، فضا 72 درصد" style="--x:58%;--y:28%;">
+              <svg class="xy-chart" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g fill="none" stroke="rgba(158,214,191,.16)" stroke-width=".8">
+                  <ellipse cx="200" cy="200" rx="168" ry="92" transform="rotate(-18 200 200)" stroke-dasharray="2 6" />
+                  <ellipse cx="200" cy="200" rx="122" ry="64" transform="rotate(24 200 200)" stroke="rgba(232,111,81,.22)" />
+                  <circle cx="200" cy="200" r="34" stroke="rgba(232,111,81,.24)" />
+                  <path d="M0 200h400M200 0v400" stroke="rgba(158,214,191,.09)" stroke-dasharray="1 7" />
+                </g>
+                <g fill="rgba(255,180,155,.6)">
+                  <circle cx="62" cy="58" r="1.4" /><circle cx="336" cy="74" r="1.2" /><circle cx="310" cy="318" r="1.5" /><circle cx="96" cy="332" r="1.2" /><circle cx="246" cy="42" r="1" /><circle cx="148" cy="112" r="1" />
+                </g>
+              </svg>
+              <span class="xy-watermark" aria-hidden="true">VECTOR FIELD</span>
+              <div class="xy-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="xy-dot" id="xyDot" aria-hidden="true"></div>
+              <span class="xy-lbl axis tl">↑ SPACE</span>
+              <span class="xy-lbl axis tr">CUTOFF →</span>
+              <span class="xy-lbl cut" id="xyCutLbl">CUT 58% · 1.7kHz</span>
+              <span class="xy-lbl spc" id="xySpcLbl">SPACE 72%</span>
+            </div>
+          </div>
+
+          <div class="param-grid">
+            <div class="field">
+              <div class="field-label"><label class="fa" for="paramMood">حس</label><span class="en">MOOD</span></div>
+              <div class="select-shell">
+                <select id="paramMood">
+                  <option value="کیهانی">کیهانی</option>
+                  <option value="تنهایی">تنهایی</option>
+                  <option value="حماسی">حماسی</option>
+                  <option value="امیدوار">امیدوار</option>
+                  <option value="مرموز">مرموز</option>
+                  <option value="احساسی">احساسی</option>
+                </select>
+                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 4.4 6 8.2l3.8-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><label class="fa" for="paramKey">گام</label><span class="en">KEY</span></div>
+              <div class="select-shell ltr">
+                <select id="paramKey">
+                  <option>D minor</option><option>C minor</option><option>A minor</option><option>E minor</option><option>F minor</option>
+                  <option>G minor</option><option>F# minor</option><option>C# minor</option><option>Bb minor</option><option>B minor</option>
+                </select>
+                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 4.4 6 8.2l3.8-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><label class="fa" for="paramTempo">تمپو</label><span class="val" id="lblTempo">72 BPM</span></div>
+              <div class="slider-well">
+                <input class="slider" id="paramTempo" type="range" min="60" max="100" value="72" step="1" aria-label="تمپو (BPM)" style="--p:30%" />
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><label class="fa" for="paramCurve">منحنی</label><span class="en">CURVE</span></div>
+              <div class="select-shell">
+                <select id="paramCurve">
+                  <option value="build">آرام تا اوج</option>
+                  <option value="wave">موجی</option>
+                  <option value="steady">یکنواخت</option>
+                </select>
+                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 4.4 6 8.2l3.8-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="fx-grid">
+            <button class="fx-btn is-on" id="btnTick" type="button" aria-pressed="true" title="تیک‌تاک ملایم"><span>تیک‌تاک ملایم</span><i class="led" aria-hidden="true"></i></button>
+            <button class="fx-btn is-on" id="btnReverse" type="button" aria-pressed="true" title="پیانوی معکوس"><span>پیانوی معکوس</span><i class="led" aria-hidden="true"></i></button>
+            <button class="fx-btn" id="btnRecMode" type="button" aria-pressed="false" title="حالت ضبط: FREE یا BAR"><span id="recModeLbl">ضبط: FREE</span><i class="led" aria-hidden="true"></i></button>
+            <div class="fx-btn info" role="status" aria-label="تریم مثبت ۳٫۵ دسی‌بل"><i class="led" aria-hidden="true"></i><span id="trimLbl">TRIM +3.5 dB</span></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ══ TRANSPORT ══ -->
+      <footer class="transport-rail" aria-label="ترانسپورت و تله‌متری">
+        <div class="trans-group trans-buttons">
+          <button class="t-btn play" id="btnPlay" type="button" aria-pressed="false" title="پخش / توقف (Space)">
+            <svg class="ico-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.2 6z" /></svg>
+            <svg class="ico-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.2" y="1.6" width="2.8" height="8.8" rx=".7" /><rect x="7" y="1.6" width="2.8" height="8.8" rx=".7" /></svg>
+            <span id="playLabel">PLAY</span>
+          </button>
+          <button class="t-btn rec" id="btnRec" type="button" aria-pressed="false" title="ضبط ۲۴-بیتی WAV">
+            <i class="rec-dot" aria-hidden="true"></i><span>REC</span>
+          </button>
+          <button class="t-btn stop" id="btnStop" type="button" title="توقف و بازگشت به ابتدا">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1.2" /></svg>
+            <span>STOP</span>
+          </button>
         </div>
 
-        <div class="fx-toggle-grid">
-          <button id="btnTick" class="cream-btn active">تیک‌تاک ملایم</button>
-          <button id="btnReverse" class="cream-btn active">پیانوی معکوس</button>
-          <button id="btnRecMode" class="cream-btn">ضبط: FREE</button>
-          <button id="btnTrimInfo" class="cream-btn" style="cursor:default;font-family:var(--mono);">TRIM +3.5 dB</button>
+        <div class="telemetry" dir="ltr" role="group" aria-label="خوانش‌های تله‌متری">
+          <div class="ro"><span class="ro-label">REC · 24-BIT WAV</span><span class="ro-val" id="recReadout">00:00 · 0.0 MB</span></div>
+          <div class="ro"><span class="ro-label">TEMPO</span><span class="ro-val mint" id="bpmReadout">72.0 BPM</span></div>
+          <div class="ro"><span class="ro-label">SR / LAT</span><span class="ro-val" id="latReadout">-- kHz / -- ms</span></div>
+          <div class="ro"><span class="ro-label">PEAK · LIMITER</span><span class="ro-val coral" id="peakReadout">-∞ dBTP</span></div>
         </div>
-      </section>
-    </main>
 
-    <!-- BOTTOM TRANSPORT -->
-    <footer class="transport">
-      <div class="trans-group">
-        <button id="btnPlay" class="t-btn">PLAY</button>
-        <button id="btnRec" class="t-btn">● REC</button>
-        <button id="btnStop" class="t-btn">STOP</button>
-      </div>
-
-      <div class="trans-group" style="flex:1;justify-content:center;">
-        <div class="readout-box">
-          <small>REC (24-bit WAV)</small>
-          <strong id="recReadout">00:00 · 0.0 MB</strong>
+        <div class="master-group">
+          <div class="master-head"><span class="master-label">MASTER</span><span class="master-val" id="masterVal">80%</span></div>
+          <div class="slider-well dark">
+            <input class="slider dark" id="masterVol" type="range" min="0" max="100" value="80" step="1" aria-label="ولوم مستر" style="--p:80%" />
+          </div>
         </div>
-        <div class="readout-box">
-          <small>TEMPO</small>
-          <strong id="bpmReadout">72.0 BPM</strong>
-        </div>
-        <div class="readout-box">
-          <small>SR / LAT</small>
-          <strong id="latReadout">-- kHz / -- ms</strong>
-        </div>
-        <div class="readout-box">
-          <small>PEAK (LIMITER)</small>
-          <strong id="peakReadout">-∞ dBTP</strong>
-        </div>
-      </div>
-
-      <div class="trans-group">
-        <span style="font-size:10px;color:var(--text-dim);font-family:var(--mono);">MASTER</span>
-        <input id="masterVol" type="range" min="0" max="100" value="80" style="width:92px;accent-color:#e86f51;" aria-label="ولوم مستر" />
-      </div>
-    </footer>
+      </footer>
+    </div>
   </div>
 
-  <!-- Preset JSON Modal -->
-  <div id="jsonModal" class="modal-back" role="dialog" aria-modal="true" aria-label="ورود و خروج JSON پری‌ست">
+  <!-- ══ JSON MODAL ══ -->
+  <div class="modal-back" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle" aria-hidden="true">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:14px;">مدیریت JSON پری‌ست (ورود / خروج / اعتبارسنجی)</strong>
-        <button id="btnCloseJson" class="pill-btn" style="min-height:32px;">✕</button>
+      <div class="modal-head">
+        <div class="modal-title">
+          <span class="modal-glyph" aria-hidden="true">{ }</span>
+          <div>
+            <h2 id="jsonModalTitle">مدیریت JSON پری‌ست</h2>
+            <p>IMPORT / EXPORT / VALIDATE</p>
+          </div>
+        </div>
+        <button class="modal-close" id="btnCloseJson" type="button" aria-label="بستن پنجرهٔ JSON">✕</button>
       </div>
-      <textarea id="jsonArea" spellcheck="false"></textarea>
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-        <span id="jsonMsg" style="font-size:11px;color:var(--coral-bright);margin-left:auto;align-self:center;"></span>
-        <button id="btnCopyJson" class="pill-btn">کپی JSON</button>
-        <button id="btnImportJson" class="pill-btn active">اعمال و اعتبارسنجی</button>
+      <p class="modal-hint">ساختار پریست را ویرایش کنید یا JSON ساز دیگری را جای‌گذاری کنید؛ مقادیر خارج از محدوده هنگام اعمال به‌صورت خودکار اصلاح می‌شوند.</p>
+      <textarea id="jsonArea" spellcheck="false" aria-label="JSON پری‌ست" dir="ltr"></textarea>
+      <div class="modal-foot">
+        <span class="json-msg" id="jsonMsg" role="status" aria-live="polite"></span>
+        <button class="btn-ghost" id="btnCopyJson" type="button">کپی JSON</button>
+        <button class="btn-primary" id="btnImportJson" type="button">اعمال و اعتبارسنجی</button>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="vectorin-dsp.js"></script>
   <script>
-    'use strict';
+    (function () {
+      'use strict';
 
-    // =========================================================================
-    // 1. Constants, Scales & 24 Factory Presets (Read-only, calibrated trim)
-    // =========================================================================
-    const APP_ID = 'vectorin';
-    const STORAGE_KEY = 'vectorin-state-v1';
-    const MAX_REC_SEC = 600; // 10 min cap
-    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-    const KEY_ROOT_MIDI = {
+      /* ── Constants ─────────────────────────────────────────────── */
+      const APP_ID = 'vectorin';
+      const STEMS = [
+        { id: 'piano', fa: 'پیانو', en: 'PIANO' },
+        { id: 'strings', fa: 'زهی', en: 'STR' },
+        { id: 'brass', fa: 'براس', en: 'BRASS' },
+        { id: 'synth', fa: 'سینت', en: 'SYNTH' },
+        { id: 'perc', fa: 'پرکاشن', en: 'PERC' },
+        { id: 'bass', fa: 'بیس', en: 'BASS' }
+      ];
+      const KEY_ROOT = { 'D minor': 50, 'C minor': 48, 'A minor': 45, 'E minor': 52, 'F minor': 53, 'G minor': 55, 'F# minor': 54, 'C# minor': 49, 'Bb minor': 46, 'B minor': 47 };
+      const MINOR_SCALE = [0, 2, 3, 5, 7, 8, 10];
+      const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const KNOBS = {
+        cutoff: { fa: 'فیلتر', fmt: v => fmtHz(v) },
+        space: { fa: 'فضا / ریورب', fmt: v => Math.round(v) + '%' },
+        drive: { fa: 'سچوریشن', fmt: v => Math.round(v) + '%' },
+        density: { fa: 'چگالی ارکستر', fmt: v => Math.round(v) + '%' }
+      };
+
+      /* ── 24 factory presets (stems: piano, strings, brass, synth, perc, bass) ── */
+      const KEY_ROOT_MIDI = {
       'D minor': 50, 'C minor': 48, 'A minor': 45, 'E minor': 52, 'F minor': 53,
       'G minor': 55, 'F# minor': 54, 'C# minor': 49, 'Bb minor': 46, 'B minor': 47
     };
-    const MINOR_SCALE = [0, 2, 3, 5, 7, 8, 10];
-    const STEMS = [
-      { id: 'piano', fa: 'پیانو', en: 'PIANO' },
-      { id: 'strings', fa: 'زهی', en: 'STR' },
-      { id: 'brass', fa: 'براس', en: 'BRASS' },
-      { id: 'synth', fa: 'سینت', en: 'SYNTH' },
-      { id: 'perc', fa: 'پرکاشن', en: 'PERC' },
-      { id: 'bass', fa: 'بیس', en: 'BASS' }
-    ];
-
-    const FACTORY_PRESETS = Object.freeze([
+      function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+      const FACTORY_PRESETS = Object.freeze([
       { id:'p1', name:'افق بی‌نهایت', mood:'کیهانی', key:'D minor', bpm:72, dur:180, curve:'build', trim:3.5, cutoff:58, space:72, drive:22, density:68, motif:[0,4,2,4,5,4], tick:1, reverse:1, stems:{piano:85,strings:78,brass:68,synth:76,perc:65,bass:82} },
       { id:'p2', name:'تنهایی در مدار زحل', mood:'تنهایی', key:'C minor', bpm:64, dur:210, curve:'steady', trim:5.5, cutoff:44, space:88, drive:16, density:42, motif:[0,2,4,2,0], tick:0, reverse:1, stems:{piano:88,strings:66,brass:35,synth:85,perc:25,bass:78} },
       { id:'p3', name:'ساعت بدون عقربه', mood:'مرموز', key:'A minor', bpm:68, dur:170, curve:'build', trim:3.8, cutoff:52, space:60, drive:26, density:65, motif:[0,4,3,4,0,5], tick:1, reverse:0, stems:{piano:82,strings:74,brass:55,synth:68,perc:72,bass:80} },
@@ -951,112 +541,484 @@
       { id:'p23', name:'فاصلهٔ میان دو ستاره', mood:'کیهانی', key:'A minor', bpm:62, dur:260, curve:'build', trim:4.8, cutoff:44, space:90, drive:20, density:42, motif:[0,4,7,5,4], tick:0, reverse:1, stems:{piano:84,strings:70,brass:48,synth:92,perc:24,bass:86} },
       { id:'p24', name:'آرامش پس از طوفان', mood:'تنهایی', key:'G minor', bpm:60, dur:180, curve:'steady', trim:5.8, cutoff:42, space:88, drive:12, density:42, motif:[4,2,0,4,2], tick:0, reverse:1, stems:{piano:90,strings:74,brass:26,synth:76,perc:14,bass:72} }
     ]);
+      const PRESETS = FACTORY_PRESETS;
 
-    // =========================================================================
-    // 2. State + Validation + Autosave
-    // =========================================================================
-    const state = {
-      presetId: 'p1',
-      name: FACTORY_PRESETS[0].name,
-      mood: FACTORY_PRESETS[0].mood,
-      key: FACTORY_PRESETS[0].key,
-      bpm: FACTORY_PRESETS[0].bpm,
-      dur: FACTORY_PRESETS[0].dur,
-      curve: FACTORY_PRESETS[0].curve,
-      trim: FACTORY_PRESETS[0].trim,
-      cutoff: FACTORY_PRESETS[0].cutoff,
-      space: FACTORY_PRESETS[0].space,
-      drive: FACTORY_PRESETS[0].drive,
-      density: FACTORY_PRESETS[0].density,
-      motif: [...FACTORY_PRESETS[0].motif],
-      tick: FACTORY_PRESETS[0].tick,
-      reverse: FACTORY_PRESETS[0].reverse,
-      variation: 2,
-      masterVol: 80,
-      stems: STEMS.reduce((a, s) => { a[s.id] = { vol: FACTORY_PRESETS[0].stems[s.id], mute: false, solo: false }; return a; }, {}),
-      // Runtime
-      playing: false,
-      panicked: false,
-      recording: false,
-      recMode: 'FREE', // FREE or BAR
-      recPending: false,
-      recSamples: 0,
-      recChunksL: [],
-      recChunksR: [],
-      clockMode: 'INTERNAL',
-      midiClkOut: false,
-      stepIndex: 0,
-      elapsedSec: 0,
-      activeMotifIdx: -1,
-      peakDb: -Infinity,
-      meters: [0,0,0,0,0,0]
-    };
+      /* ── State ─────────────────────────────────────────────────── */
+      const state = {
+        presetId: 'p1', name: '', mood: 'کیهانی', key: 'D minor', bpm: 72, dur: 180, curve: 'build', trim: 3.5,
+        cutoff: 58, space: 72, drive: 22, density: 68, motif: [], tick: 1, reverse: 1,
+        variation: 2, masterVol: 80,
+        stems: STEMS.reduce((a, s) => { a[s.id] = { vol: 80, mute: false, solo: false }; return a; }, {}),
+        playing: false, panicked: false, recording: false, recMode: 'FREE', recPending: false, recElapsed: 0,
+        engineOn: false, clockMode: 'INTERNAL', midiOut: false,
+        stepIndex: 0, meters: [0,0,0,0,0,0], peakDb: -Infinity, recChunksL: [], recChunksR: [], recSamples: 0,
+        get elapsedSec() { return this.elapsed; }, get activeMotifIdx() { return this.activeMotif; },
+        elapsed: 0, sectionLabel: 'INTRO', intensity: 0.25, activeMotif: -1, lastBeatIndex: -1
+      };
+      let meterVals = [0, 0, 0, 0, 0, 0];
+      let playTimer = null, meterTimer = null, recTimer = null;
+      let playStart = 0, elapsedBase = 0, recStartPerf = 0, lastBeatIndex = -1;
+      let toastTimer = null, lastFocused = null;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-    function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-    function degToMidi(key, deg, oct) {
-      const r = KEY_ROOT_MIDI[key] || 50;
-      const w = ((deg % 7) + 7) % 7;
-      return r + MINOR_SCALE[w] + (Math.floor(deg / 7) + (oct || 0)) * 12;
-    }
-    function midiToLabel(m) { return NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
-
-    function saveState() {
-      try {
-        const payload = {
-          instrument: APP_ID, version: 1, name: state.name, trim: state.trim,
-          params: {
-            presetId: state.presetId, mood: state.mood, key: state.key, bpm: state.bpm, dur: state.dur,
-            curve: state.curve, cutoff: state.cutoff, space: state.space, drive: state.drive,
-            density: state.density, motif: state.motif, tick: state.tick, reverse: state.reverse,
-            variation: state.variation, masterVol: state.masterVol,
-            stems: STEMS.reduce((a, s) => { a[s.id] = state.stems[s.id].vol; return a; }, {})
-          }
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch (e) {}
-    }
-
-    function applyValidatedPreset(obj) {
-      if (!obj || typeof obj !== 'object') return false;
-      // Migrate v0 -> v1 if needed
-      const p = obj.params || obj;
-      if (typeof obj.trim === 'number' && Number.isFinite(obj.trim)) state.trim = clamp(obj.trim, -12, 12);
-      if (typeof obj.name === 'string') state.name = obj.name.slice(0, 48);
-      if (typeof p.presetId === 'string') state.presetId = p.presetId;
-      if (typeof p.mood === 'string') state.mood = p.mood;
-      if (typeof p.key === 'string' && KEY_ROOT_MIDI[p.key]) state.key = p.key;
-      if (Number.isFinite(Number(p.bpm))) state.bpm = clamp(Math.round(Number(p.bpm)), 60, 100);
-      if (Number.isFinite(Number(p.dur))) state.dur = clamp(Math.round(Number(p.dur)), 60, 300);
-      if (['build', 'wave', 'steady'].includes(p.curve)) state.curve = p.curve;
-      if (Number.isFinite(Number(p.cutoff))) state.cutoff = clamp(Number(p.cutoff), 0, 100);
-      if (Number.isFinite(Number(p.space))) state.space = clamp(Number(p.space), 0, 100);
-      if (Number.isFinite(Number(p.drive))) state.drive = clamp(Number(p.drive), 0, 100);
-      if (Number.isFinite(Number(p.density))) state.density = clamp(Number(p.density), 0, 100);
-      if (Array.isArray(p.motif) && p.motif.length >= 4 && p.motif.length <= 8) {
-        state.motif = p.motif.map(n => clamp(Math.round(Number(n) || 0), -2, 10));
+      /* ── Helpers ───────────────────────────────────────────────── */
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const pad2 = n => String(n).padStart(2, '0');
+      const faNum = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const fmtTime = sec => { const s = Math.max(0, Math.floor(sec)); return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); };
+      const cutoffHz = v => 130 * Math.pow(85, v / 100);
+      function fmtHz(v) { const hz = cutoffHz(v); return hz >= 1000 ? (hz / 1000).toFixed(1) + 'kHz' : Math.round(hz) + 'Hz'; }
+      function midiToLabel(m) { return NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+      function degToMidi(key, deg, oct) {
+        const root = KEY_ROOT[key] || 50;
+        const w = ((deg % 7) + 7) % 7;
+        return root + MINOR_SCALE[w] + (Math.floor(deg / 7) + (oct || 0)) * 12;
       }
-      if (p.tick !== undefined) state.tick = p.tick ? 1 : 0;
-      if (p.reverse !== undefined) state.reverse = p.reverse ? 1 : 0;
-      if ([1, 2, 3].includes(Number(p.variation))) state.variation = Number(p.variation);
-      if (Number.isFinite(Number(p.masterVol))) state.masterVol = clamp(Number(p.masterVol), 0, 100);
-      if (p.stems && typeof p.stems === 'object') {
+      function sectionAt(x) {
+        if (x < 0.16) return { id: 'INTRO', int: 0.25 };
+        if (x < 0.56) return { id: 'BUILD', int: 0.25 + ((x - 0.16) / 0.40) * 0.70 };
+        if (x < 0.74) return { id: 'CLIMAX', int: 0.98 };
+        if (x < 0.88) return { id: 'RELEASE', int: 0.55 };
+        return { id: 'CODA', int: 0.18 };
+      }
+
+      /* ── DOM refs ──────────────────────────────────────────────── */
+      const rack = $('#rack');
+      const presetSelect = $('#presetSelect');
+      const presetIndex = $('#presetIndex');
+      const oled = $('#oled');
+      const oledScreen = $('#oledScreen');
+      const oledSection = $('#oledSection');
+      const oledSecWrap = $('#oledSecWrap');
+      const oledTime = $('#oledTime');
+      const oledCurveLbl = $('#oledCurveLbl');
+      const xyPad = $('#xyPad');
+      const xyCutLbl = $('#xyCutLbl');
+      const xySpcLbl = $('#xySpcLbl');
+      const paramMood = $('#paramMood');
+      const paramKey = $('#paramKey');
+      const paramTempo = $('#paramTempo');
+      const paramCurve = $('#paramCurve');
+      const lblTempo = $('#lblTempo');
+      const bpmReadout = $('#bpmReadout');
+      const masterVol = $('#masterVol');
+      const masterVal = $('#masterVal');
+      const btnPlay = $('#btnPlay');
+      const playLabel = $('#playLabel');
+      const btnRec = $('#btnRec');
+      const btnStop = $('#btnStop');
+      const btnPanic = $('#btnPanic');
+      const recReadout = $('#recReadout');
+      const latReadout = $('#latReadout');
+      const peakReadout = $('#peakReadout');
+      const recModeLbl = $('#recModeLbl');
+      const trimLbl = $('#trimLbl');
+      const btnRecMode = $('#btnRecMode');
+      const btnTick = $('#btnTick');
+      const btnReverse = $('#btnReverse');
+      const btnRegen = $('#btnRegenMotif');
+      const motifNotes = $('#motifNotes');
+      const enginePill = $('#enginePill');
+      const audioStatus = $('#audioStatus');
+      const btnMidiClkOut = $('#btnMidiClkOut');
+      const clockMode = $('#clockMode');
+      const modal = $('#jsonModal');
+      const jsonArea = $('#jsonArea');
+      const jsonMsg = $('#jsonMsg');
+      const toast = $('#toast');
+
+      /* ── Toast ─────────────────────────────────────────────────── */
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2600);
+      }
+
+      /* ── Knob ticks (inject once into defs) ────────────────────── */
+      (function buildTicks() {
+        const g = document.getElementById('knobTicks');
+        let html = '';
+        for (let i = 0; i <= 12; i++) {
+          const deg = -135 + i * 22.5;
+          const rad = (deg - 90) * Math.PI / 180;
+          const major = i % 3 === 0;
+          const r1 = major ? 53.5 : 55.5, r2 = 58.8;
+          html += `<line x1="${(60 + r1 * Math.cos(rad)).toFixed(1)}" y1="${(60 + r1 * Math.sin(rad)).toFixed(1)}" x2="${(60 + r2 * Math.cos(rad)).toFixed(1)}" y2="${(60 + r2 * Math.sin(rad)).toFixed(1)}" stroke="#cf563d" stroke-width="${major ? 2.1 : 1.1}" stroke-linecap="round" opacity="${major ? 1 : .72}"/>`;
+        }
+        g.innerHTML = html;
+      })();
+
+      /* ── Sync functions ────────────────────────────────────────── */
+      function syncKnobs() {
+        Object.keys(KNOBS).forEach(id => {
+          const v = state[id];
+          const needle = $(`[data-needle="${id}"]`);
+          if (needle) needle.setAttribute('transform', `rotate(${(-135 + v * 2.7).toFixed(2)} 60 60)`);
+          const arc = $(`[data-arc="${id}"]`);
+          if (arc) arc.setAttribute('stroke-dasharray', `${(v * 0.75).toFixed(2)} 100`);
+          const val = $(`[data-val="${id}"]`);
+          if (val) val.textContent = KNOBS[id].fmt(v);
+          const unit = $(`.knob-unit[data-knob="${id}"]`);
+          if (unit) { unit.setAttribute('aria-valuenow', String(Math.round(v))); unit.setAttribute('aria-valuetext', `${KNOBS[id].fa}: ${KNOBS[id].fmt(v)}`); }
+        });
+        syncXY();
+      }
+      function syncXY() {
+        const x = clamp(state.cutoff, 0, 100), y = 100 - clamp(state.space, 0, 100);
+        xyPad.style.setProperty('--x', x + '%');
+        xyPad.style.setProperty('--y', y + '%');
+        xyCutLbl.textContent = `CUT ${Math.round(x)}% · ${fmtHz(x)}`;
+        xySpcLbl.textContent = `SPACE ${Math.round(state.space)}%`;
+        xyPad.setAttribute('aria-valuenow', String(Math.round(x)));
+        xyPad.setAttribute('aria-valuetext', `فیلتر ${Math.round(x)} درصد، فضا ${Math.round(state.space)} درصد`);
+      }
+      function syncFaders() {
+        const anySolo = STEMS.some(s => state.stems[s.id].solo);
         STEMS.forEach(s => {
-          const val = Number(p.stems[s.id]);
-          if (Number.isFinite(val)) state.stems[s.id].vol = clamp(val, 0, 100);
+          const st = state.stems[s.id];
+          const cap = $(`[data-cap="${s.id}"]`);
+          if (cap) cap.style.bottom = st.vol + '%';
+          const sv = $(`[data-sval="${s.id}"]`);
+          if (sv) sv.textContent = String(Math.round(st.vol));
+          const track = $(`[data-fader="${s.id}"]`);
+          if (track) { track.setAttribute('aria-valuenow', String(Math.round(st.vol))); track.setAttribute('aria-valuetext', `${Math.round(st.vol)} درصد`); }
+          const strip = $(`.strip[data-stem="${s.id}"]`);
+          if (strip) strip.classList.toggle('is-dim', !(!st.mute && (!anySolo || st.solo)));
+          const mb = $(`.ms-btn[data-stem="${s.id}"][data-act="mute"]`);
+          if (mb) { mb.classList.toggle('mute-on', st.mute); mb.setAttribute('aria-pressed', String(st.mute)); }
+          const sb = $(`.ms-btn[data-stem="${s.id}"][data-act="solo"]`);
+          if (sb) { sb.classList.toggle('solo-on', st.solo); sb.setAttribute('aria-pressed', String(st.solo)); }
         });
       }
-      pushAllParamsToWorklet();
-      syncUI();
-      saveState();
-      return true;
-    }
+      function syncVariation() {
+        $$('#varRow .seg-btn').forEach(b => {
+          const on = Number(b.dataset.var) === state.variation;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-checked', String(on));
+        });
+      }
+      function syncFX() {
+        btnTick.classList.toggle('is-on', !!state.tick);
+        btnTick.setAttribute('aria-pressed', String(!!state.tick));
+        btnReverse.classList.toggle('is-on', !!state.reverse);
+        btnReverse.setAttribute('aria-pressed', String(!!state.reverse));
+        const bar = state.recMode === 'BAR';
+        btnRecMode.classList.toggle('is-on', bar);
+        btnRecMode.setAttribute('aria-pressed', String(bar));
+        recModeLbl.textContent = `ضبط: ${state.recMode}`;
+        trimLbl.textContent = `TRIM ${state.trim >= 0 ? '+' : ''}${Number(state.trim).toFixed(1)} dB`;
+      }
+      function syncTempo() {
+        paramTempo.value = String(state.bpm);
+        const p = ((state.bpm - 60) / 40) * 100;
+        paramTempo.style.setProperty('--p', p.toFixed(1) + '%');
+        lblTempo.textContent = `${state.bpm} BPM`;
+        bpmReadout.textContent = `${Number(state.bpm).toFixed(1)} BPM`;
+      }
+      function syncMaster() {
+        masterVol.value = String(state.masterVol);
+        masterVol.style.setProperty('--p', state.masterVol + '%');
+        masterVal.textContent = state.masterVol + '%';
+      }
+      function updatePresetIndex() {
+        const idx = PRESETS.findIndex(p => p.id === state.presetId);
+        presetIndex.textContent = idx >= 0 ? `${pad2(idx + 1)} / 24` : 'CUSTOM';
+        presetSelect.value = idx >= 0 ? state.presetId : '';
+        if (idx < 0) presetSelect.selectedIndex = -1;
+      }
+      function updateOLEDMeta() {
+        const label = state.sectionLabel || 'INTRO';
+        oledSection.textContent = label;
+        oledTime.textContent = `${fmtTime(state.elapsed)} / ${fmtTime(state.dur)}`;
+        oledCurveLbl.textContent = `${String(state.curve).toUpperCase()} CURVE`;
+        oledSecWrap.classList.toggle('is-alert', label === 'PANIC' || label === 'ARM@BAR');
+        oled.setAttribute('aria-label', `نمایشگر OLED: بخش ${label}، زمان ${fmtTime(state.elapsed)} از ${fmtTime(state.dur)}`);
+      }
+      function syncAll() {
+        paramMood.value = state.mood;
+        paramKey.value = state.key;
+        paramCurve.value = state.curve;
+        syncTempo();
+        syncMaster();
+        syncKnobs();
+        syncFaders();
+        syncVariation();
+        syncFX();
+        renderMotif();
+        updateOLEDMeta();
+      }
 
-    // =========================================================================
-    // 3. AudioWorklet engine lives in vectorin-dsp.js
-    // =========================================================================
+      /* ── Motif ─────────────────────────────────────────────────── */
+      function setActiveMotif(idx) {
+        state.activeMotif = idx;
+        Array.from(motifNotes.children).forEach((el, i) => el.classList.toggle('is-active', i === idx));
+      }
+      function renderMotif() {
+        const notes = state.motif.map(d => midiToLabel(degToMidi(state.key, d, 0)));
+        motifNotes.innerHTML = notes.map((n, i) => `<button class="motif-pad" type="button" data-step="${i}" aria-label="نت ${n}">${n}</button>`).join('');
+        $$('.motif-pad', motifNotes).forEach((b, i) => {
+          b.addEventListener('click', () => {
+            b.classList.add('is-hit');
+            setActiveMotif(i);
+            clearTimeout(b._hitTimer);
+            b._hitTimer = setTimeout(() => {
+              b.classList.remove('is-hit');
+              if (!state.playing) setActiveMotif(-1);
+            }, 210);
+          });
+        });
+        state.activeMotif = -1;
+      }
+
+      /* ── Preset load / JSON apply ──────────────────────────────── */
+      function loadPreset(id, opts) {
+        const p = PRESETS.find(x => x.id === id);
+        if (!p) return;
+        state.presetId = p.id; state.name = p.name; state.mood = p.mood; state.key = p.key;
+        state.bpm = p.bpm; state.dur = p.dur; state.curve = p.curve; state.trim = p.trim;
+        state.cutoff = p.cutoff; state.space = p.space; state.drive = p.drive; state.density = p.density;
+        state.motif = p.motif.slice(); state.tick = p.tick; state.reverse = p.reverse;
+        STEMS.forEach((s, i) => { state.stems[s.id].vol = p.stems[s.id]; state.stems[s.id].mute = false; state.stems[s.id].solo = false; });
+        state.panicked = false; state.recPending = false;
+        state.elapsed = 0; elapsedBase = 0; playStart = performance.now(); lastBeatIndex = -1;
+        state.sectionLabel = state.playing ? sectionAt(0).id : 'INTRO';
+        syncAll();
+        updatePresetIndex();
+        if (!opts || !opts.silent) showToast(`پریست ${faNum(p.id.slice(1))} · ${p.name}`);
+      }
+      function applyPresetObject(obj) {
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, msg: 'خطا: ساختار JSON معتبر نیست.' };
+        const p = (obj.params && typeof obj.params === 'object' && !Array.isArray(obj.params)) ? obj.params : obj;
+        if (typeof obj.name === 'string') state.name = obj.name.slice(0, 48);
+        if (typeof obj.trim === 'number' && Number.isFinite(obj.trim)) state.trim = clamp(obj.trim, -12, 12);
+        if (typeof p.presetId === 'string') state.presetId = p.presetId;
+        if (typeof p.mood === 'string') state.mood = p.mood;
+        if (typeof p.key === 'string' && KEY_ROOT[p.key]) state.key = p.key;
+        if (p.bpm !== undefined && Number.isFinite(Number(p.bpm))) state.bpm = clamp(Math.round(Number(p.bpm)), 60, 100);
+        if (p.dur !== undefined && Number.isFinite(Number(p.dur))) state.dur = clamp(Math.round(Number(p.dur)), 60, 300);
+        if (['build', 'wave', 'steady'].includes(p.curve)) state.curve = p.curve;
+        ['cutoff', 'space', 'drive', 'density'].forEach(k => {
+          if (p[k] !== undefined && Number.isFinite(Number(p[k]))) state[k] = clamp(Number(p[k]), 0, 100);
+        });
+        if (Array.isArray(p.motif) && p.motif.length >= 4 && p.motif.length <= 8) {
+          state.motif = p.motif.map(n => clamp(Math.round(Number(n) || 0), -2, 10));
+        }
+        if (p.tick !== undefined) state.tick = p.tick ? 1 : 0;
+        if (p.reverse !== undefined) state.reverse = p.reverse ? 1 : 0;
+        if ([1, 2, 3].includes(Number(p.variation))) state.variation = Number(p.variation);
+        if (p.masterVol !== undefined && Number.isFinite(Number(p.masterVol))) state.masterVol = clamp(Number(p.masterVol), 0, 100);
+        if (p.stems && typeof p.stems === 'object') {
+          STEMS.forEach(s => {
+            if (p.stems[s.id] !== undefined && Number.isFinite(Number(p.stems[s.id]))) state.stems[s.id].vol = clamp(Number(p.stems[s.id]), 0, 100);
+          });
+        }
+        state.panicked = false; state.recPending = false;
+        if (!state.playing) {
+          state.elapsed = 0; elapsedBase = 0; lastBeatIndex = -1;
+          state.sectionLabel = 'INTRO';
+        }
+        syncAll();
+        updatePresetIndex();
+        return { ok: true, msg: '✓ اعمال و ذخیره شد.' };
+      }
+
+      /* ── Knob interaction ──────────────────────────────────────── */
+      $$('.knob-unit').forEach(el => {
+        const id = el.dataset.knob;
+        let dragging = false, startY = 0, startV = 0;
+        el.addEventListener('pointerdown', e => {
+          if (e.button !== undefined && e.button !== 0) return;
+          dragging = true; startY = e.clientY; startV = state[id];
+          el.classList.add('is-dragging');
+          el.focus({ preventScroll: true });
+          try { el.setPointerCapture(e.pointerId); } catch (err) {}
+          e.preventDefault();
+        });
+        el.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          state[id] = clamp(startV + (startY - e.clientY) * 0.55, 0, 100);
+          syncKnobs();
+        });
+        const endDrag = () => { dragging = false; el.classList.remove('is-dragging'); };
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+        el.addEventListener('lostpointercapture', endDrag);
+        el.addEventListener('keydown', e => {
+          const step = e.shiftKey ? 10 : 2;
+          let next = null;
+          if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = state[id] + step;
+          else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = state[id] - step;
+          else if (e.key === 'PageUp') next = state[id] + 10;
+          else if (e.key === 'PageDown') next = state[id] - 10;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = 100;
+          if (next !== null) { e.preventDefault(); state[id] = clamp(next, 0, 100); syncKnobs(); }
+        });
+      });
+
+      /* ── XY pad interaction ────────────────────────────────────── */
+      (function bindXY() {
+        let dragging = false;
+        const setFromEvent = e => {
+          const r = xyPad.getBoundingClientRect();
+          state.cutoff = clamp(((e.clientX - r.left) / r.width) * 100, 0, 100);
+          state.space = clamp((1 - (e.clientY - r.top) / r.height) * 100, 0, 100);
+          syncKnobs();
+        };
+        xyPad.addEventListener('pointerdown', e => {
+          if (e.button !== undefined && e.button !== 0) return;
+          dragging = true; xyPad.classList.add('is-dragging');
+          xyPad.focus({ preventScroll: true });
+          try { xyPad.setPointerCapture(e.pointerId); } catch (err) {}
+          setFromEvent(e); e.preventDefault();
+        });
+        xyPad.addEventListener('pointermove', e => { if (dragging) setFromEvent(e); });
+        const end = () => { dragging = false; xyPad.classList.remove('is-dragging'); };
+        xyPad.addEventListener('pointerup', end);
+        xyPad.addEventListener('pointercancel', end);
+        xyPad.addEventListener('lostpointercapture', end);
+        xyPad.addEventListener('keydown', e => {
+          const step = e.shiftKey ? 10 : 2;
+          if (e.key === 'ArrowLeft') { state.cutoff = clamp(state.cutoff - step, 0, 100); syncKnobs(); e.preventDefault(); }
+          else if (e.key === 'ArrowRight') { state.cutoff = clamp(state.cutoff + step, 0, 100); syncKnobs(); e.preventDefault(); }
+          else if (e.key === 'ArrowUp') { state.space = clamp(state.space + step, 0, 100); syncKnobs(); e.preventDefault(); }
+          else if (e.key === 'ArrowDown') { state.space = clamp(state.space - step, 0, 100); syncKnobs(); e.preventDefault(); }
+        });
+      })();
+
+      /* ── Faders + M/S ──────────────────────────────────────────── */
+      (function bindMixer() {
+        $$('.ms-btn').forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.stem, act = b.dataset.act;
+          state.stems[id][act] = !state.stems[id][act];
+          syncFaders();
+        }));
+        $$('.fader-track').forEach(tr => {
+          const id = tr.dataset.fader;
+          let dragging = false;
+          const setFromEvent = e => {
+            const r = tr.getBoundingClientRect();
+            const frac = clamp((r.bottom - e.clientY) / Math.max(1, r.height), 0, 1);
+            state.stems[id].vol = Math.round(frac * 100);
+            syncFaders();
+          };
+          tr.addEventListener('pointerdown', e => {
+            if (e.button !== undefined && e.button !== 0) return;
+            dragging = true; tr.classList.add('is-dragging');
+            tr.focus({ preventScroll: true });
+            try { tr.setPointerCapture(e.pointerId); } catch (err) {}
+            setFromEvent(e); e.preventDefault();
+          });
+          tr.addEventListener('pointermove', e => { if (dragging) setFromEvent(e); });
+          const end = () => { dragging = false; tr.classList.remove('is-dragging'); };
+          tr.addEventListener('pointerup', end);
+          tr.addEventListener('pointercancel', end);
+          tr.addEventListener('lostpointercapture', end);
+          tr.addEventListener('keydown', e => {
+            const step = e.shiftKey ? 10 : 2;
+            let v = state.stems[id].vol;
+            if (e.key === 'ArrowUp' || e.key === 'ArrowRight') v += step;
+            else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') v -= step;
+            else if (e.key === 'PageUp') v += 10;
+            else if (e.key === 'PageDown') v -= 10;
+            else if (e.key === 'Home') v = 0;
+            else if (e.key === 'End') v = 100;
+            else return;
+            e.preventDefault();
+            state.stems[id].vol = clamp(v, 0, 100);
+            syncFaders();
+          });
+        });
+      })();
 
 
+      let saveTimer = null;
+      const MAX_REC_SEC = 600, STORAGE_KEY = 'vectorin-state-v1';
+
+      async function ensureAudio() {
+        if (audioCtx) { if (audioCtx.state === 'suspended') await audioCtx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC({ latencyHint: 'interactive' });
+        const url = URL.createObjectURL(new Blob([VectorinCore.workletSource()], { type: 'application/javascript' }));
+        await audioCtx.audioWorklet.addModule(url);
+        URL.revokeObjectURL(url);
+        workletNode = new AudioWorkletNode(audioCtx, 'vectorin-processor', { outputChannelCount: [2] });
+        workletNode.connect(audioCtx.destination);
+        workletNode.port.onmessage = onWorkletMessage;
+        setEngine(true);
+        pushAllParamsToWorklet();
+      }
+      function setEngine(on) {
+        state.engineOn = on;
+        enginePill.classList.toggle('ok', on);
+        audioStatus.textContent = on ? 'WORKLET' : 'OFF';
+        latReadout.textContent = on ? `${(audioCtx.sampleRate / 1000).toFixed(1)} kHz / ${(((audioCtx.baseLatency || 0) + (audioCtx.outputLatency || 0)) * 1000).toFixed(1)} ms` : '-- kHz / -- ms';
+      }
+      function setMeter(id, v) {
+        const fill = $(`[data-meter="${id}"]`), strip = $(`.strip[data-stem="${id}"]`);
+        if (fill) fill.style.height = Math.min(100, v * 100).toFixed(1) + '%';
+        if (strip) strip.classList.toggle('is-live', v > 0.06);
+      }
+      function resetMeters() { state.meters = [0, 0, 0, 0, 0, 0]; STEMS.forEach(s => setMeter(s.id, 0)); peakReadout.textContent = '-∞ dBTP'; }
+      function updateRecReadout() {
+        const sec = state.recSamples / (audioCtx ? audioCtx.sampleRate : 48000);
+        recReadout.textContent = `${fmtTime(sec)} · ${(state.recSamples * 6 / 1048576).toFixed(1)} MB`;
+      }
+      function onWorkletMessage(e) {
+        const m = e.data;
+        if (m.t === 'meter') {
+          state.peakDb = m.peak > 1e-6 ? 20 * Math.log10(m.peak) : -Infinity;
+          state.meters = m.m;
+          peakReadout.textContent = Number.isFinite(state.peakDb) ? `${state.peakDb.toFixed(1)} dBTP` : '-∞ dBTP';
+          STEMS.forEach((s, i) => setMeter(s.id, m.m[i]));
+        } else if (m.t === 'recChunk' && state.recording) {
+          state.recChunksL.push(m.l); state.recChunksR.push(m.r); state.recSamples += m.l.length;
+          updateRecReadout();
+          if (state.recSamples / audioCtx.sampleRate >= MAX_REC_SEC) stopRecording();
+        }
+      }
+      function setRecButton(on) {
+        btnRec.classList.toggle('is-on', on); btnRec.classList.toggle('rec-on', on);
+        btnRec.setAttribute('aria-pressed', String(on));
+      }
+      function setPlayButton(on) {
+        btnPlay.classList.toggle('is-on', on); btnPlay.setAttribute('aria-pressed', String(on));
+        playLabel.textContent = on ? 'PAUSE' : 'PLAY'; rack.classList.toggle('is-playing', on);
+      }
+      async function togglePlay(force) {
+        await ensureAudio();
+        const target = typeof force === 'boolean' ? force : !state.playing;
+        state.playing = target;
+        if (target) {
+          if (state.panicked) { workletNode.port.postMessage({ t: 'resume' }); state.panicked = false; }
+          if (!clockWorker) initWorker();
+          nextStepMs = performance.now();
+          if (state.clockMode !== 'TAB SYNC') { barAnchorMs = nextStepMs; state.stepIndex -= state.stepIndex % 8; }
+          if (state.midiOut) midiOutputs.forEach(o => o.send([0xFA]));
+          clockWorker.postMessage('start');
+        } else {
+          if (clockWorker) clockWorker.postMessage('stop');
+          if (state.midiOut) midiOutputs.forEach(o => o.send([0xFC]));
+          state.recPending = false; setActiveMotif(-1); resetMeters();
+        }
+        setPlayButton(target); updateOLEDMeta(); broadcastTabClock();
+      }
+      function stopAll() {
+        if (state.playing) togglePlay(false);
+        stopRecording();
+        state.elapsed = 0; state.stepIndex = 0; state.sectionLabel = 'STOP';
+        setActiveMotif(-1); updateOLEDMeta();
+      }
+      function syncKnobsAndXY() { syncKnobs(); syncFaders(); }
+      function changed() {
+        pushAllParamsToWorklet();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveState, 250);
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildJSON())); } catch (e) {} }
     // Web Worker driving the lookahead clock (~100 ms ahead)
     const WORKER_CODE = `
 let timer = null;
@@ -1078,37 +1040,6 @@ self.onmessage = (e) => {
     let midiAccess = null, midiOutputs = [], tabChan = null, isTabLeader = true;
     let lastTabMsgMs = 0, midiPhaseInterval = 500, lastMidiClockTs = 0;
 
-    async function ensureAudio() {
-      if (audioCtx) {
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
-        return;
-      }
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC({ latencyHint: 'interactive' });
-      const blob = new Blob([VectorinCore.workletSource()], { type: 'application/javascript' });
-      const url = URL.createObjectURL(blob);
-      await audioCtx.audioWorklet.addModule(url);
-      URL.revokeObjectURL(url);
-
-      workletNode = new AudioWorkletNode(audioCtx, 'vectorin-processor', { outputChannelCount: [2] });
-      workletNode.connect(audioCtx.destination);
-      workletNode.port.onmessage = onWorkletMessage;
-
-      document.getElementById('audioDot').classList.add('ok');
-      document.getElementById('audioStatus').textContent = 'WORKLET';
-      pushAllParamsToWorklet();
-      updateLatencyReadout();
-    }
-
-    function updateLatencyReadout() {
-      if (!audioCtx) return;
-      const sr = (audioCtx.sampleRate / 1000).toFixed(1);
-      const b = typeof audioCtx.baseLatency === 'number' ? audioCtx.baseLatency : 0;
-      const o = typeof audioCtx.outputLatency === 'number' ? audioCtx.outputLatency : 0;
-      const lat = ((b + o) * 1000).toFixed(1);
-      document.getElementById('latReadout').textContent = `${sr} kHz / ${lat} ms`;
-    }
-
     function effectiveStemVol(id) {
       const anySolo = STEMS.some(s => state.stems[s.id].solo);
       const st = state.stems[id];
@@ -1128,33 +1059,6 @@ self.onmessage = (e) => {
       p.postMessage({ t:'param', k:'density', v: state.density / 100 });
       p.postMessage({ t:'param', k:'tick', v: state.tick ? 1 : 0 });
       STEMS.forEach(s => p.postMessage({ t:'param', k:s.id, v: effectiveStemVol(s.id) }));
-    }
-
-    function onWorkletMessage(e) {
-      const m = e.data;
-      if (m.t === 'meter') {
-        state.peakDb = m.peak > 1e-6 ? 20 * Math.log10(m.peak) : -Infinity;
-        state.meters = m.m;
-        const pTxt = Number.isFinite(state.peakDb) ? `${state.peakDb.toFixed(1)} dBTP` : '-∞ dBTP';
-        document.getElementById('peakReadout').textContent = pTxt;
-        STEMS.forEach((s, i) => {
-          const el = document.getElementById(`meter-${s.id}`);
-          if (el) el.style.height = `${Math.min(100, Math.round(m.m[i] * 100))}%`;
-        });
-      } else if (m.t === 'recChunk') {
-        if (state.recording) {
-          state.recChunksL.push(m.l);
-          state.recChunksR.push(m.r);
-          state.recSamples += m.l.length;
-          const sr = audioCtx ? audioCtx.sampleRate : 48000;
-          const sec = state.recSamples / sr;
-          const mb = (state.recSamples * 6) / (1024 * 1024); // stereo 24-bit = 6 bytes/frame
-          const mm = String(Math.floor(sec / 60)).padStart(2, '0');
-          const ss = String(Math.floor(sec % 60)).padStart(2, '0');
-          document.getElementById('recReadout').textContent = `${mm}:${ss} · ${mb.toFixed(1)} MB`;
-          if (sec >= MAX_REC_SEC) stopRecording();
-        }
-      }
     }
 
     // Encode stereo 24-bit PCM WAV
@@ -1191,7 +1095,7 @@ self.onmessage = (e) => {
       state.recording = true; state.recPending = false;
       state.recBarMs = state.recMode === 'BAR' && state.playing ? 240000 / state.bpm : 0;
       workletNode.port.postMessage({ t:'rec', on: true });
-      document.getElementById('btnRec').classList.add('rec-on');
+      state.recPending = false; setRecButton(true); updateRecReadout();
     }
 
     function stopRecording() {
@@ -1204,7 +1108,7 @@ self.onmessage = (e) => {
         return;
       }
       state.recording = false; state.recPending = false; state.recTailing = false;
-      document.getElementById('btnRec').classList.remove('rec-on');
+      setRecButton(false);
       if (workletNode) workletNode.port.postMessage({ t:'rec', on: false });
       setTimeout(() => {
         if (state.recSamples === 0) return;
@@ -1231,48 +1135,13 @@ self.onmessage = (e) => {
       }, 120);
     }
 
-    // PANIC — silences within ~6 ms (< 30 ms), kills all voices, sends MIDI CC120 & CC123
-    function triggerPanic() {
-      state.playing = false;
-      state.panicked = true;
-      state.recording = false; state.recPending = false; state.recTailing = false;
-      if (workletNode) {
-        workletNode.port.postMessage({ t:'rec', on: false });
-        workletNode.port.postMessage({ t:'panic' });
-      }
-      if (clockWorker) clockWorker.postMessage('stop');
-      if (midiOutputs.length > 0) {
-        for (const out of midiOutputs) {
-          for (let ch = 0; ch < 16; ch++) {
-            out.send([0xB0 + ch, 120, 0]); // All Sound Off
-            out.send([0xB0 + ch, 123, 0]); // All Notes Off
-          }
-          out.send([0xFC]); // MIDI Stop
-        }
-      }
-      broadcastTabClock();
-      document.getElementById('btnPlay').classList.remove('play-on');
-      document.getElementById('btnRec').classList.remove('rec-on');
-      document.getElementById('oledSection').textContent = 'PANIC';
-    }
-
-    // Sequencer Step Scheduler driven by Web Worker
-    function getSection() {
-      const x = (state.elapsedSec % state.dur) / state.dur;
-      if (x < 0.16) return { id:'INTRO', int: 0.25 };
-      if (x < 0.56) return { id:'BUILD', int: 0.25 + ((x - 0.16) / 0.40) * 0.7 };
-      if (x < 0.74) return { id:'CLIMAX', int: 0.98 };
-      if (x < 0.88) return { id:'RELEASE', int: 0.55 };
-      return { id:'CODA', int: 0.18 };
-    }
-
     function schedulerStep() {
       if (!state.playing || !workletNode) return;
       const barStep = state.stepIndex % 8;
       if (barStep === 0 && state.recPending) {
         if (!state.recording) startRecording(); else stopRecording();
       }
-      const sec = getSection();
+      const sec = sectionAt(state.elapsed / state.dur);
       const vMult = state.variation === 1 ? 0.65 : state.variation === 3 ? 1.15 : 1.0;
       const intensity = clamp(sec.int * vMult, 0.08, 1.0);
       const chordOffsets = [[0,7,14,15],[8,15,20,22],[3,10,15,17],[10,15,17,22]];
@@ -1299,16 +1168,11 @@ self.onmessage = (e) => {
         workletNode.port.postMessage({ t:'perc', v: intensity * 0.55, b: false });
       }
 
-      state.activeMotifIdx = mIdx;
+      state.activeMotif = mIdx;
       state.stepIndex++;
-      highlightMotif();
-      document.getElementById('oledSection').textContent = sec.id;
-      const mm = String(Math.floor(state.elapsedSec / 60)).padStart(2, '0');
-      const ss = String(Math.floor(state.elapsedSec % 60)).padStart(2, '0');
-      const dm = String(Math.floor(state.dur / 60)).padStart(2, '0');
-      const ds = String(Math.floor(state.dur % 60)).padStart(2, '0');
-      document.getElementById('oledTime').textContent = `${mm}:${ss} / ${dm}:${ds}`;
-
+      setActiveMotif(mIdx);
+      state.sectionLabel = state.recPending ? state.sectionLabel : sec.id; state.intensity = sec.int;
+      updateOLEDMeta();
     }
 
     function initWorker() {
@@ -1324,10 +1188,10 @@ self.onmessage = (e) => {
           nextStepMs = barAnchorMs + Math.round((nextStepMs - barAnchorMs) / stepMs) * stepMs;
         if (now + 12 >= nextStepMs) {
           if (state.stepIndex % 8 === 0) barAnchorMs = state.clockMode === 'TAB SYNC' && barAnchorMs ? barAnchorMs : nextStepMs;
-          state.elapsedSec += stepMs / 1000;
-          if (state.elapsedSec >= state.dur) state.elapsedSec = 0;
+          state.elapsed += stepMs / 1000;
+          if (state.elapsed >= state.dur) state.elapsed = 0;
           schedulerStep();
-          if (state.midiClkOut) for (let k = 0; k < 12; k++) // 24 pulses per quarter note
+          if (state.midiOut) for (let k = 0; k < 12; k++) // 24 pulses per quarter note
             midiOutputs.forEach(o => o.send([0xF8], nextStepMs + k * stepMs / 12));
           nextStepMs += stepMs;
         }
@@ -1355,19 +1219,13 @@ self.onmessage = (e) => {
         anchorEpochMs: performance.timeOrigin + (barAnchorMs || performance.now()) });
     }
 
-    function setExtBpm(v) { // external clocks may run outside the slider's 60-100 range
-      state.bpm = clamp(Math.round(v * 10) / 10, 40, 240);
-      document.getElementById('bpmReadout').textContent = `${state.bpm.toFixed(1)} BPM`;
-    }
+    function setExtBpm(v) { state.bpm = clamp(Math.round(v * 10) / 10, 40, 240); syncTempo(); }
 
     // Feature-detected Web MIDI (hidden on Safari/iOS where absent)
     function initMIDI() {
       if (!navigator.requestMIDIAccess) return;
-      const clkSel = document.getElementById('clockMode');
-      const opt = document.createElement('option');
-      opt.value = 'MIDI IN'; opt.textContent = 'CLK: MIDI IN';
-      clkSel.appendChild(opt);
-      document.getElementById('btnMidiClkOut').hidden = false;
+      if (![...clockMode.options].some(o => o.value === 'MIDI IN')) clockMode.add(new Option('CLK: MIDI IN', 'MIDI IN'));
+      btnMidiClkOut.hidden = false;
 
       navigator.requestMIDIAccess({ sysex: false }).then(access => {
         midiAccess = access;
@@ -1397,400 +1255,266 @@ self.onmessage = (e) => {
       }).catch(() => {});
     }
 
-    async function togglePlay(forceState) {
-      await ensureAudio();
-      const target = typeof forceState === 'boolean' ? forceState : !state.playing;
-      state.playing = target;
-      if (state.playing) {
-        if (state.panicked) {
-          workletNode.port.postMessage({ t:'resume' });
-          state.panicked = false;
-        }
-        if (!clockWorker) initWorker();
-        nextStepMs = performance.now();
-        if (state.clockMode !== 'TAB SYNC') { barAnchorMs = nextStepMs; state.stepIndex -= state.stepIndex % 8; }
-        if (state.midiClkOut) midiOutputs.forEach(o => o.send([0xFA]));
-        clockWorker.postMessage('start');
-        document.getElementById('btnPlay').classList.add('play-on');
-      } else {
+
+      function triggerPanic() {
+        state.playing = false; state.panicked = true;
+        state.recording = false; state.recPending = false; state.recTailing = false;
+        if (workletNode) { workletNode.port.postMessage({ t: 'rec', on: false }); workletNode.port.postMessage({ t: 'panic' }); }
         if (clockWorker) clockWorker.postMessage('stop');
-        if (state.midiClkOut) midiOutputs.forEach(o => o.send([0xFC]));
-        document.getElementById('btnPlay').classList.remove('play-on');
-      }
-      broadcastTabClock();
-    }
-
-    // =========================================================================
-    // 5. Build Large Silver Knobs with Coral Graduations + Trinity Faders
-    // =========================================================================
-    const KNOB_DEFS = [
-      { id:'cutoff', fa:'فیلتر', en:'CUTOFF', fmt: v => { const hz = 130 * Math.pow(85, v/100); return hz >= 1000 ? `${(hz/1000).toFixed(1)}kHz` : `${Math.round(hz)}Hz`; } },
-      { id:'space', fa:'فضا / ریورب', en:'SPACE', fmt: v => `${Math.round(v)}%` },
-      { id:'drive', fa:'سچوریشن', en:'DRIVE', fmt: v => `${Math.round(v)}%` },
-      { id:'density', fa:'چگالی ارکستر', en:'DENSITY', fmt: v => `${Math.round(v)}%` }
-    ];
-
-    function buildKnobSVG(id) {
-      let ticks = '';
-      const cx = 50, cy = 50, rIn = 39, rOut = 45;
-      for (let i = 0; i <= 10; i++) {
-        const deg = -135 + i * 27;
-        const rad = (deg - 90) * Math.PI / 180;
-        const x1 = cx + rIn * Math.cos(rad), y1 = cy + rIn * Math.sin(rad);
-        const x2 = cx + rOut * Math.cos(rad), y2 = cy + rOut * Math.sin(rad);
-        ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e86f51" stroke-width="${i % 5 === 0 ? 2.8 : 1.7}" stroke-linecap="round"/>`;
-      }
-      return `
-        <svg class="knob-svg" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="metal-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f7f9fb"/>
-              <stop offset="45%" stop-color="#cbd3da"/>
-              <stop offset="100%" stop-color="#7c8996"/>
-            </linearGradient>
-          </defs>
-          ${ticks}
-          <circle cx="50" cy="50" r="32" fill="url(#metal-${id})" stroke="#203142" stroke-width="2.4"/>
-          <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
-          <g id="needle-${id}" transform="rotate(0 50 50)">
-            <line x1="50" y1="22" x2="50" y2="34" stroke="#e86f51" stroke-width="3.6" stroke-linecap="round"/>
-          </g>
-        </svg>`;
-    }
-
-    function renderKnobs() {
-      const grid = document.getElementById('knobGrid');
-      grid.innerHTML = KNOB_DEFS.map(k => `
-        <div class="knob-unit" data-knob="${k.id}" tabindex="0" role="slider" aria-label="${k.fa}" aria-valuemin="0" aria-valuemax="100">
-          <span class="knob-label">${k.fa}</span>
-          ${buildKnobSVG(k.id)}
-          <span class="knob-val" id="kval-${k.id}">${k.fmt(state[k.id])}</span>
-          <span class="knob-en">${k.en}</span>
-        </div>
-      `).join('');
-
-      grid.querySelectorAll('.knob-unit').forEach(el => {
-        const id = el.dataset.knob;
-        let dragging = false, startY = 0, startV = 0;
-        el.addEventListener('pointerdown', (e) => {
-          dragging = true; startY = e.clientY; startV = state[id];
-          el.setPointerCapture(e.pointerId);
-        });
-        el.addEventListener('pointermove', (e) => {
-          if (!dragging) return;
-          const delta = (startY - e.clientY) * 0.65;
-          state[id] = clamp(startV + delta, 0, 100);
-          pushAllParamsToWorklet();
-          syncKnobsAndXY();
-        });
-        el.addEventListener('pointerup', () => { dragging = false; saveState(); });
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { state[id] = clamp(state[id] + 3, 0, 100); pushAllParamsToWorklet(); syncKnobsAndXY(); saveState(); }
-          if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { state[id] = clamp(state[id] - 3, 0, 100); pushAllParamsToWorklet(); syncKnobsAndXY(); saveState(); }
-        });
-      });
-    }
-
-    function syncKnobsAndXY() {
-      KNOB_DEFS.forEach(k => {
-        const v = state[k.id];
-        const angle = -135 + (v / 100) * 270;
-        const n = document.getElementById(`needle-${k.id}`);
-        if (n) n.setAttribute('transform', `rotate(${angle} 50 50)`);
-        const lbl = document.getElementById(`kval-${k.id}`);
-        if (lbl) lbl.textContent = k.fmt(v);
-      });
-      const dot = document.getElementById('xyDot');
-      dot.style.left = `${state.cutoff}%`;
-      dot.style.top = `${100 - state.space}%`;
-      const _chz = 130 * Math.pow(85, state.cutoff/100); document.getElementById('xyCutLbl').textContent = `CUT ${_chz>=1000?(_chz/1000).toFixed(1)+'kHz':Math.round(_chz)+'Hz'}`;
-      document.getElementById('xySpcLbl').textContent = `SPACE ${Math.round(state.space)}%`;
-    }
-
-    function renderMixer() {
-      const grid = document.getElementById('mixerGrid');
-      grid.innerHTML = STEMS.map((s, idx) => `
-        <div class="strip">
-          <div class="strip-head">
-            <div class="strip-ch">CH ${idx + 1}</div>
-            <div class="strip-name">${s.fa}</div>
-          </div>
-          <div class="ms-row">
-            <button class="ms-btn ${state.stems[s.id].mute ? 'mute-on' : ''}" data-s="${s.id}" data-a="mute">M</button>
-            <button class="ms-btn ${state.stems[s.id].solo ? 'solo-on' : ''}" data-s="${s.id}" data-a="solo">S</button>
-          </div>
-          <div class="fader-stage">
-            <div class="meter-rail"><div class="meter-fill" id="meter-${s.id}"></div></div>
-            <div class="fader-track" data-fader="${s.id}" role="slider" aria-label="فیدر ${s.fa}" aria-valuemin="0" aria-valuemax="100">
-              <div class="fader-slot"></div>
-              <div class="fader-cap" id="cap-${s.id}" style="bottom:${state.stems[s.id].vol}%;"></div>
-            </div>
-          </div>
-          <div class="strip-val" id="sval-${s.id}">${Math.round(state.stems[s.id].vol)}%</div>
-        </div>
-      `).join('');
-
-      grid.querySelectorAll('.ms-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          const s = b.dataset.s, a = b.dataset.a;
-          state.stems[s][a] = !state.stems[s][a];
-          b.classList.toggle(a === 'mute' ? 'mute-on' : 'solo-on', state.stems[s][a]);
-          pushAllParamsToWorklet();
-        });
-      });
-
-      grid.querySelectorAll('.fader-track').forEach(tr => {
-        const id = tr.dataset.fader;
-        let dragging = false;
-        const setFromY = (clientY) => {
-          const r = tr.getBoundingClientRect();
-          const frac = clamp((r.bottom - clientY) / Math.max(1, r.height - 16), 0, 1);
-          state.stems[id].vol = Math.round(frac * 100);
-          document.getElementById(`cap-${id}`).style.bottom = `${state.stems[id].vol}%`;
-          document.getElementById(`sval-${id}`).textContent = `${state.stems[id].vol}%`;
-          pushAllParamsToWorklet();
-        };
-        tr.addEventListener('pointerdown', (e) => { dragging = true; tr.setPointerCapture(e.pointerId); setFromY(e.clientY); });
-        tr.addEventListener('pointermove', (e) => { if (dragging) setFromY(e.clientY); });
-        tr.addEventListener('pointerup', () => { dragging = false; saveState(); });
-      });
-    }
-
-    function renderMotif() {
-      const box = document.getElementById('motifNotes');
-      box.innerHTML = state.motif.map((deg, idx) => `
-        <button class="motif-pad" data-idx="${idx}">${midiToLabel(degToMidi(state.key, deg, 1))}</button>
-      `).join('');
-      box.querySelectorAll('.motif-pad').forEach(b => {
-        b.addEventListener('click', async () => {
-          await ensureAudio();
-          const idx = Number(b.dataset.idx);
-          const f = midiToFreq(degToMidi(state.key, state.motif[idx], 1));
-          workletNode.port.postMessage({ t:'piano', f, v: 0.85, d: 1.4 });
-        });
-      });
-    }
-
-    function highlightMotif() {
-      document.querySelectorAll('.motif-pad').forEach((el, i) => el.classList.toggle('active', i === state.activeMotifIdx));
-    }
-
-    function syncUI() {
-      document.getElementById('presetSelect').value = state.presetId || FACTORY_PRESETS[0].id;
-      document.getElementById('paramMood').value = state.mood;
-      document.getElementById('paramKey').value = state.key;
-      document.getElementById('paramTempo').value = state.bpm;
-      document.getElementById('lblTempo').textContent = `${state.bpm} BPM`;
-      document.getElementById('bpmReadout').textContent = `${state.bpm.toFixed(1)} BPM`;
-      document.getElementById('paramCurve').value = state.curve;
-      document.getElementById('masterVol').value = state.masterVol;
-      document.getElementById('btnTick').classList.toggle('active', !!state.tick);
-      document.getElementById('btnReverse').classList.toggle('active', !!state.reverse);
-      document.getElementById('btnRecMode').textContent = `ضبط: ${state.recMode}`;
-      document.getElementById('btnTrimInfo').textContent = `TRIM ${state.trim >= 0 ? '+' : ''}${state.trim.toFixed(1)} dB`;
-      document.querySelectorAll('#varRow .cream-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.var) === state.variation));
-      syncKnobsAndXY();
-      renderMixer();
-      renderMotif();
-    }
-
-    // OLED Waveform & Intensity Curve Renderer
-    function drawOLED() {
-      const c = document.getElementById('oledCanvas');
-      const rect = c.getBoundingClientRect();
-      if (rect.width > 0 && c.width !== Math.round(rect.width)) {
-        c.width = Math.round(rect.width);
-        c.height = Math.round(rect.height);
-      }
-      const ctx = c.getContext('2d');
-      const w = c.width, h = c.height;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(232,111,81,0.16)';
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
-
-      ctx.strokeStyle = '#e86f51';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i <= 80; i++) {
-        const x = (i / 80) * w;
-        const frac = i / 80;
-        let e = 0.2;
-        if (state.curve === 'build') e = Math.pow(frac, 1.35) * (frac > 0.72 ? (1 - frac) / 0.28 : 1);
-        else if (state.curve === 'wave') e = 0.25 + 0.65 * Math.abs(Math.sin(frac * Math.PI * 2));
-        else e = 0.48 + 0.1 * Math.sin(frac * Math.PI * 3);
-        const y = h - 18 - e * (h - 30);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Playhead
-      const px = ((state.elapsedSec % state.dur) / state.dur) * w;
-      ctx.strokeStyle = '#f4ebd4';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(px, 4); ctx.lineTo(px, h - 14); ctx.stroke();
-
-      requestAnimationFrame(drawOLED);
-    }
-
-    // =========================================================================
-    // 6. Wire Controls & Events
-    // =========================================================================
-    function init() {
-      // Populate 24 presets inside hidden dropdown
-      const sel = document.getElementById('presetSelect');
-      sel.innerHTML = FACTORY_PRESETS.map((p, i) => `<option value="${p.id}">${String(i+1).padStart(2,'0')} · ${p.name} (${p.bpm})</option>`).join('');
-      sel.addEventListener('change', () => {
-        const found = FACTORY_PRESETS.find(p => p.id === sel.value);
-        if (found) applyValidatedPreset({ name: found.name, trim: found.trim, params: Object.assign({ presetId: found.id }, found) });
-      });
-
-      renderKnobs();
-
-      // Restore autosaved state
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) applyValidatedPreset(JSON.parse(raw));
-        else syncUI();
-      } catch (e) { syncUI(); }
-
-      // XY Vector Pad
-      const pad = document.getElementById('xyPad');
-      let xyDrag = false;
-      const setXY = (e) => {
-        const r = pad.getBoundingClientRect();
-        state.cutoff = clamp(((e.clientX - r.left) / r.width) * 100, 0, 100);
-        state.space = clamp((1 - (e.clientY - r.top) / r.height) * 100, 0, 100);
-        pushAllParamsToWorklet();
-        syncKnobsAndXY();
-      };
-      pad.addEventListener('pointerdown', (e) => { xyDrag = true; pad.setPointerCapture(e.pointerId); setXY(e); });
-      pad.addEventListener('pointermove', (e) => { if (xyDrag) setXY(e); });
-      pad.addEventListener('pointerup', () => { xyDrag = false; saveState(); });
-
-      // Buttons
-      document.getElementById('btnPlay').addEventListener('click', () => togglePlay());
-      document.getElementById('btnStop').addEventListener('click', () => {
-        state.playing = false; state.elapsedSec = 0; state.stepIndex = 0;
-        if (clockWorker) clockWorker.postMessage('stop');
-        document.getElementById('btnPlay').classList.remove('play-on');
-        document.getElementById('oledSection').textContent = 'STOP';
+        midiOutputs.forEach(out => { for (let ch = 0; ch < 16; ch++) { out.send([0xB0 + ch, 120, 0]); out.send([0xB0 + ch, 123, 0]); } out.send([0xFC]); });
         broadcastTabClock();
-      });
-      document.getElementById('btnRec').addEventListener('click', async () => {
-        await ensureAudio();
-        if (state.recMode === 'BAR' && state.playing) {
-          state.recPending = true;
-          document.getElementById('oledSection').textContent = state.recording ? 'STOP@BAR' : 'ARM@BAR';
-        } else {
-          if (!state.recording) startRecording(); else stopRecording();
-        }
-      });
-      document.getElementById('btnRecMode').addEventListener('click', () => {
-        state.recMode = state.recMode === 'FREE' ? 'BAR' : 'FREE';
-        document.getElementById('btnRecMode').textContent = `ضبط: ${state.recMode}`;
-      });
-      document.getElementById('btnPanic').addEventListener('click', triggerPanic);
+        setPlayButton(false); setRecButton(false); setActiveMotif(-1); resetMeters();
+        state.sectionLabel = 'PANIC'; updateOLEDMeta();
+        oledScreen.classList.add('is-panic'); btnPanic.classList.add('is-fired');
+        setTimeout(() => oledScreen.classList.remove('is-panic'), 760);
+        setTimeout(() => btnPanic.classList.remove('is-fired'), 650);
+        showToast('قطع اضطراری فعال شد — همهٔ صداها خاموش.');
+      }
 
-      document.getElementById('btnTick').addEventListener('click', () => { state.tick = state.tick ? 0 : 1; pushAllParamsToWorklet(); syncUI(); saveState(); });
-      document.getElementById('btnReverse').addEventListener('click', () => { state.reverse = state.reverse ? 0 : 1; syncUI(); saveState(); });
-      document.getElementById('btnRegenMotif').addEventListener('click', () => {
-        const pool = [0,2,3,4,5,7];
-        state.motif = [0, ...Array.from({length: 5}, () => pool[Math.floor(Math.random()*pool.length)])];
-        renderMotif(); saveState();
-      });
+      /* ── Bind static controls ──────────────────────────────────── */
+      (function initPresets() {
+        presetSelect.innerHTML = PRESETS.map(p => `<option value="${p.id}">${p.name} · ${p.bpm} BPM</option>`).join('');
+        presetSelect.addEventListener('change', e => { if (e.target.value) loadPreset(e.target.value); });
+      })();
 
-      document.querySelectorAll('#varRow .cream-btn').forEach(b => {
-        b.addEventListener('click', () => {
+      $$('#varRow .seg-btn').forEach(b => b.addEventListener('click', () => {
         state.variation = Number(b.dataset.var);
         if (state.variation === 1) { state.density = 35; state.drive = 12; state.cutoff = Math.min(state.cutoff, 52); }
         else if (state.variation === 2) { state.density = 68; state.drive = 24; }
         else { state.density = 96; state.drive = 48; state.cutoff = Math.max(state.cutoff, 72); }
-        pushAllParamsToWorklet(); syncUI(); saveState();
+        syncVariation(); syncKnobs();
+      }));
+
+      paramMood.addEventListener('change', e => { state.mood = e.target.value; });
+      paramKey.addEventListener('change', e => { state.key = e.target.value; renderMotif(); updateOLEDMeta(); });
+      paramCurve.addEventListener('change', e => { state.curve = e.target.value; updateOLEDMeta(); });
+      paramTempo.addEventListener('input', e => { state.bpm = Number(e.target.value); syncTempo(); broadcastTabClock(); });
+      masterVol.addEventListener('input', e => { state.masterVol = Number(e.target.value); syncMaster(); });
+
+      btnTick.addEventListener('click', () => { state.tick = state.tick ? 0 : 1; syncFX(); });
+      btnReverse.addEventListener('click', () => { state.reverse = state.reverse ? 0 : 1; syncFX(); });
+      btnRecMode.addEventListener('click', () => {
+        state.recMode = state.recMode === 'FREE' ? 'BAR' : 'FREE';
+        syncFX();
+        showToast(state.recMode === 'BAR' ? 'ضبط در حالت BAR: شروع در ابتدای میزان بعد.' : 'ضبط در حالت FREE: شروع بی‌درنگ.');
       });
+      btnRegen.addEventListener('click', () => {
+        const pool = [0, 2, 3, 4, 5, 7];
+        state.motif = [0, ...Array.from({ length: 5 }, () => pool[Math.floor(Math.random() * pool.length)])];
+        renderMotif();
+        if (state.playing) setActiveMotif(-1);
+        showToast('موتیف تازه ساخته شد.');
       });
 
-      document.getElementById('paramMood').addEventListener('change', (e) => { state.mood = e.target.value; saveState(); });
-      document.getElementById('paramKey').addEventListener('change', (e) => { state.key = e.target.value; renderMotif(); saveState(); });
-      document.getElementById('paramCurve').addEventListener('change', (e) => { state.curve = e.target.value; saveState(); });
-      document.getElementById('paramTempo').addEventListener('input', (e) => {
-        state.bpm = Number(e.target.value);
-        document.getElementById('lblTempo').textContent = `${state.bpm} BPM`;
-        document.getElementById('bpmReadout').textContent = `${state.bpm.toFixed(1)} BPM`;
-        broadcastTabClock(); saveState();
-      });
-      document.getElementById('masterVol').addEventListener('input', (e) => {
-        state.masterVol = Number(e.target.value);
-        pushAllParamsToWorklet(); saveState();
-      });
-      document.getElementById('clockMode').addEventListener('change', (e) => {
-        state.clockMode = e.target.value;
-        isTabLeader = (state.clockMode !== 'TAB SYNC');
-      });
-      document.getElementById('btnMidiClkOut').addEventListener('click', (e) => {
-        state.midiClkOut = !state.midiClkOut;
-        e.currentTarget.classList.toggle('active', state.midiClkOut);
+      btnPlay.addEventListener('click', () => togglePlay());
+      btnStop.addEventListener('click', stopAll);
+      btnPanic.addEventListener('click', triggerPanic);
+      btnRec.addEventListener('click', async () => {
+        await ensureAudio();
+        if (state.recMode === 'BAR' && state.playing) {
+          state.recPending = true; state.sectionLabel = state.recording ? 'STOP@BAR' : 'ARM@BAR'; updateOLEDMeta();
+        } else if (state.recording) { stopRecording(); showToast('ضبط متوقف شد · فایل WAV دانلود می‌شود.'); }
+        else startRecording();
       });
 
-      // JSON Import/Export modal
-      const modal = document.getElementById('jsonModal');
-      document.getElementById('btnPresetIO').addEventListener('click', () => {
-        const obj = {
+      clockMode.addEventListener('change', e => {
+        state.clockMode = e.target.value; isTabLeader = state.clockMode !== 'TAB SYNC';
+        showToast(`کلاک: ${e.target.value}`);
+      });
+      btnMidiClkOut.addEventListener('click', () => {
+        state.midiOut = !state.midiOut;
+        btnMidiClkOut.classList.toggle('is-on', state.midiOut);
+        btnMidiClkOut.setAttribute('aria-pressed', String(state.midiOut));
+        showToast(state.midiOut ? 'MIDI OUT فعال شد.' : 'MIDI OUT خاموش شد.');
+      });
+
+      /* ── JSON modal ────────────────────────────────────────────── */
+      function buildJSON() {
+        return {
           instrument: APP_ID, version: 1, name: state.name, trim: state.trim,
           params: {
-            mood: state.mood, key: state.key, bpm: state.bpm, dur: state.dur, curve: state.curve,
-            cutoff: state.cutoff, space: state.space, drive: state.drive, density: state.density,
-            motif: state.motif, tick: state.tick, reverse: state.reverse, variation: state.variation,
+            presetId: state.presetId, mood: state.mood, key: state.key, bpm: state.bpm, dur: state.dur, curve: state.curve,
+            cutoff: state.cutoff, space: state.space, drive: state.drive, density: state.density, motif: state.motif.slice(),
+            tick: state.tick, reverse: state.reverse, variation: state.variation, masterVol: state.masterVol,
             stems: STEMS.reduce((a, s) => { a[s.id] = state.stems[s.id].vol; return a; }, {})
           }
         };
-        document.getElementById('jsonArea').value = JSON.stringify(obj, null, 2);
-        document.getElementById('jsonMsg').textContent = '';
-        modal.classList.add('open');
+      }
+      function setJsonMsg(msg, ok) {
+        jsonMsg.textContent = msg;
+        jsonMsg.classList.toggle('ok', !!ok);
+      }
+      function openModal() {
+        lastFocused = document.activeElement;
+        jsonArea.value = JSON.stringify(buildJSON(), null, 2);
+        setJsonMsg('', false);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => { jsonArea.focus(); jsonArea.setSelectionRange(0, 0); }, 60);
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus({ preventScroll: true });
+      }
+      $('#btnPresetIO').addEventListener('click', openModal);
+      $('#btnCloseJson').addEventListener('click', closeModal);
+      modal.addEventListener('pointerdown', e => { if (e.target === modal) closeModal(); });
+      modal.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const f = $$('button, textarea, select, input, a[href]', modal).filter(el => !el.disabled && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
-      document.getElementById('btnCloseJson').addEventListener('click', () => modal.classList.remove('open'));
-      document.getElementById('btnCopyJson').addEventListener('click', () => {
-        const ta = document.getElementById('jsonArea');
-        ta.select();
-        document.execCommand('copy');
-        document.getElementById('jsonMsg').textContent = 'کپی شد.';
-      });
-      document.getElementById('btnImportJson').addEventListener('click', () => {
+      $('#btnCopyJson').addEventListener('click', async () => {
+        const text = jsonArea.value;
         try {
-          const parsed = JSON.parse(document.getElementById('jsonArea').value);
-          if (applyValidatedPreset(parsed)) {
-            document.getElementById('jsonMsg').textContent = '✓ اعمال و ذخیره شد.';
-          }
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+          else { jsonArea.focus(); jsonArea.select(); document.execCommand('copy'); }
+          setJsonMsg('کپی شد.', true);
         } catch (err) {
-          document.getElementById('jsonMsg').textContent = 'خطا: JSON نامعتبر است.';
+          jsonArea.focus(); jsonArea.select();
+          try { document.execCommand('copy'); setJsonMsg('کپی شد.', true); } catch (e2) { setJsonMsg('کپی ناموفق بود؛ متن را دستی انتخاب کنید.', false); }
+        }
+      });
+      $('#btnImportJson').addEventListener('click', () => {
+        let parsed;
+        try { parsed = JSON.parse(jsonArea.value); }
+        catch (err) { setJsonMsg('خطا: JSON نامعتبر است.', false); return; }
+        const res = applyPresetObject(parsed);
+        setJsonMsg(res.msg, res.ok);
+        if (res.ok) showToast('پریست JSON اعمال شد.');
+      });
+
+      /* ── Global shortcuts ──────────────────────────────────────── */
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); triggerPanic(); return; }
+        if (e.code === 'Space' && !modal.classList.contains('is-open')) {
+          const t = e.target;
+          if (t && t.closest && t.closest('input, select, textarea, button, a, [contenteditable="true"]')) return;
+          e.preventDefault(); togglePlay();
         }
       });
 
-      // Global shortcuts — Escape ALWAYS triggers PANIC even inside dialogs!
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          triggerPanic();
-          return;
-        }
-        if (e.code === 'Space' && !['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) {
-          e.preventDefault();
-          togglePlay();
-        }
-      });
+      /* ── OLED canvas renderer ──────────────────────────────────── */
+      const canvas = $('#oledCanvas');
+      const ctx = canvas.getContext('2d');
+      let oledW = 0, oledH = 0, dpr = 1;
+      function resizeOLED() {
+        const r = canvas.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(r.width), h = Math.round(r.height);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+        oledW = w; oledH = h;
+      }
+      function drawOLED(now) {
+        resizeOLED();
+        const w = oledW, h = oledH;
+        if (!w || !h) { requestAnimationFrame(drawOLED); return; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        const top = 34, bottom = h - 27, plotH = Math.max(12, bottom - top);
+        const left = 8, right = w - 8, span = Math.max(1, right - left);
+        const panic = state.sectionLabel === 'PANIC';
+        const sec = sectionAt(clamp(state.elapsed / state.dur, 0, 0.9999));
 
+        /* grid */
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(255,150,120,.09)';
+        ctx.beginPath();
+        for (let i = 0; i <= 4; i++) { const y = top + (plotH * i) / 4; ctx.moveTo(left, y); ctx.lineTo(right, y); }
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(158,214,191,.11)';
+        ctx.setLineDash([2, 4]);
+        ctx.beginPath();
+        [0.16, 0.56, 0.74, 0.88].forEach(x => { const px = left + span * x; ctx.moveTo(px, top); ctx.lineTo(px, bottom); });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* curve samples */
+        const N = 112, pts = [];
+        for (let i = 0; i <= N; i++) {
+          const f = i / N;
+          let e;
+          if (panic) e = 0.05 + 0.015 * Math.sin(f * 18 + now * 0.0005);
+          else if (state.curve === 'build') e = f < 0.72 ? 0.06 + 0.82 * Math.pow(f / 0.72, 1.45) : 0.06 + 0.82 * (1 - (f - 0.72) / 0.28) * 0.96;
+          else if (state.curve === 'wave') e = 0.18 + 0.66 * Math.pow(Math.abs(Math.sin(f * Math.PI * 2)), 1.15);
+          else e = 0.44 + 0.075 * Math.sin(f * Math.PI * 3);
+          if (state.playing && !reducedMotion) e += 0.012 * Math.sin(f * 36 + now * 0.004) * (0.3 + sec.int);
+          pts.push([left + span * f, bottom - clamp(e, 0, 1) * plotH]);
+        }
+        /* area fill */
+        const grad = ctx.createLinearGradient(0, top, 0, bottom);
+        if (panic) { grad.addColorStop(0, 'rgba(255,110,85,.30)'); grad.addColorStop(1, 'rgba(255,110,85,0)'); }
+        else { grad.addColorStop(0, 'rgba(232,111,81,.32)'); grad.addColorStop(1, 'rgba(232,111,81,0)'); }
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], bottom);
+        pts.forEach(p => ctx.lineTo(p[0], p[1]));
+        ctx.lineTo(pts[pts.length - 1][0], bottom);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        /* secondary harmonic trace */
+        ctx.strokeStyle = 'rgba(255,196,170,.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        pts.forEach((p, i) => { const y = p[1] + 5 + 2 * Math.sin(i * 0.35 + now * 0.002); if (i) ctx.lineTo(p[0], y); else ctx.moveTo(p[0], y); });
+        ctx.stroke();
+        /* main trace */
+        ctx.save();
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.shadowColor = panic ? 'rgba(255,90,70,.8)' : 'rgba(232,111,81,.78)';
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = panic ? '#ff7b62' : '#ff8767';
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        pts.forEach((p, i) => { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+        ctx.stroke();
+        ctx.restore();
+        /* scan line while playing */
+        if (state.playing && !reducedMotion) {
+          const sy = top + ((now * 0.018) % plotH);
+          const sg = ctx.createLinearGradient(0, sy - 9, 0, sy + 9);
+          sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.06)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sg; ctx.fillRect(left, sy - 9, span, 18);
+        }
+        /* playhead */
+        if (!panic) {
+          const prog = clamp(state.elapsed / state.dur, 0, 1);
+          const px = left + span * prog;
+          const py = pts[Math.max(0, Math.min(N, Math.round(prog * N)))][1];
+          ctx.strokeStyle = 'rgba(244,241,228,.5)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(px, top - 2); ctx.lineTo(px, bottom + 4); ctx.stroke();
+          ctx.save();
+          ctx.shadowColor = 'rgba(255,180,150,.95)'; ctx.shadowBlur = 10;
+          ctx.fillStyle = '#fff3e8';
+          ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = 'rgba(255,205,185,.85)';
+          ctx.beginPath(); ctx.moveTo(px, top - 6); ctx.lineTo(px - 3.5, top - 11); ctx.lineTo(px + 3.5, top - 11); ctx.closePath(); ctx.fill();
+        }
+        requestAnimationFrame(drawOLED);
+      }
+
+      /* ── Boot ──────────────────────────────────────────────────── */
+      loadPreset('p1', { silent: true });
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) applyPresetObject(JSON.parse(raw)); } catch (e) {}
+      setEngine(false);
+      updateRecReadout();
+      // هر تغییر کنترل‌ها به موتور می‌رسد و ذخیره می‌شود
+      ['click', 'input', 'change', 'keyup', 'pointermove', 'pointerup'].forEach(t => document.addEventListener(t, e => { if (t !== 'pointermove' || e.buttons) changed(); }));
       initTabSync();
       initMIDI();
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      Object.assign(window, { STEMS, state, clamp, pushAllParamsToWorklet, syncKnobsAndXY, saveState, togglePlay, triggerPanic });
       requestAnimationFrame(drawOLED);
-    }
-
-    window.addEventListener('load', init);
+    })();
   </script>
-<style id="kh-narrow">@media (max-width:640px){header,header>div{flex-wrap:wrap!important;height:auto!important;min-width:0}#btnPanic{order:-1}}</style>
 <script src="observatory.js"></script>
+
 </body>
 </html>

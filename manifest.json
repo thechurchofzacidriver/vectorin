@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "landscape",
   "background_color": "#0d1b2a",
-  "theme_color": "#142538",
+  "theme_color": "#07130f",
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23142538'/%3E%3Ccircle cx='96' cy='96' r='54' fill='%23d4d8dc' stroke='%23e86f51' stroke-width='8'/%3E%3Cline x1='96' y1='96' x2='128' y2='64' stroke='%23142538' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E",
